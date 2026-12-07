@@ -1,0 +1,306 @@
+/* WP8 mocks (SPEC §5.8). Only the §2.3 variables; never @apply or theme() here (a module has no @config).
+   Every state below is keyed by a data attribute the mock writes from its props, so the server HTML is
+   already the final picture and nothing moves until a prop changes. Transitions live only under
+   prefers-reduced-motion: no-preference. */
+
+/* ── Placement ─────────────────────────────────────────────────────────────────────────────────── */
+
+/* Tall mocks: centred while they fit their mount, pinned to the top with a short fade where they do
+   not (v1's FRAME_FIT). The frame is a size container, so a short mount (the 300px stacked mounts)
+   can set the sheet a little denser. The fade is no deeper than the frame's bottom padding, so on a
+   mount that fits it only ever lands on tint. */
+.fit {
+  container-type: size;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 20px),
+    transparent
+  );
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+}
+
+/* ── Shared states ─────────────────────────────────────────────────────────────────────────────── */
+
+/* A value and its skeleton share one cell, so a reveal never moves anything (MockPlan). */
+.swap {
+  display: inline-grid;
+  align-items: center;
+  justify-items: end;
+}
+.swap > * {
+  grid-area: 1 / 1;
+}
+.swap[data-align="start"] {
+  justify-items: start;
+}
+.swap > [data-on="0"] {
+  opacity: 0;
+}
+
+/* A row that keeps its place while it waits, then arrives (MockWhy, MockTiers, MockCheck). */
+.arrive[data-on="0"] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+/* A card on the carousel rail fades up into its slot (MockPicks, 400ms). */
+.rise[data-on="0"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Bars grow from the inline start (MockPhases). */
+.grow {
+  transform-origin: left center;
+}
+:global([dir="rtl"]) .grow {
+  transform-origin: right center;
+}
+.grow[data-on="0"] {
+  transform: scaleX(0);
+}
+
+/* A row and its skeleton in one grid cell; the skeleton (.ghost) fades out as the row arrives
+   (MockTiers). The cell takes the taller of the two, so nothing moves. */
+.layers {
+  display: grid;
+  align-items: center;
+}
+.layers > * {
+  grid-area: 1 / 1;
+}
+.ghost[data-on="0"] {
+  opacity: 0;
+}
+
+/* The skeleton a hidden field shows (§5.8: h-2 w-16 bg-ink/6 rounded). */
+.skel {
+  display: block;
+  height: 8px;
+  width: 64px;
+  border-radius: 4px;
+  background: rgb(18 21 27 / 0.06);
+}
+
+/* ── MockRead: one line per row on a wide card, the agent over the label on a narrow one ────────── */
+/* The card never runs past its mount (100cqh is the FIT frame's content box): the list clips inside
+   it, under a 56px fade pinned to the visible bottom (a zero-height sticky marker at the list's end).
+   The fade shows only while rows are hidden: its opacity comes from a scroll timeline on the list,
+   which is active only when the list overflows. When every row fits, the timeline is inactive and the
+   fade stays at 0, so it takes no space and covers nothing. Without scroll timelines the card still
+   clips cleanly, just without the fade. */
+.read {
+  container-type: inline-size;
+  max-height: 100cqh;
+}
+.readList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.readFade {
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 0;
+  pointer-events: none;
+}
+.readFade::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 56px;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0),
+    rgb(255 255 255 / 0.82) 62%,
+    #fff
+  );
+}
+@supports (animation-timeline: scroll()) {
+  .readFade::before {
+    animation-name: mk-overflowing;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(nearest block);
+  }
+}
+@keyframes mk-overflowing {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+.readRow {
+  display: grid;
+  grid-template-columns: 15px 118px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: 9px 16px;
+}
+.readRow > :last-child {
+  min-width: 0;
+}
+@container (max-width: 400px) {
+  .readRow {
+    grid-template-columns: 15px minmax(0, 1fr);
+    row-gap: 3px;
+    align-items: start;
+    padding-block: 8px;
+  }
+  .readRow > :first-child {
+    grid-row: span 2;
+    margin-top: 1px;
+  }
+}
+@container (max-height: 360px) {
+  .readHead {
+    padding-block: 10px;
+  }
+}
+
+/* ── MockTerms: one list over the other; side by side only in a short, wide mount (the desktop
+      stacked mount, 524 × 300), where it saves the height the button needs (same type, same weight) ── */
+.termsLists {
+  display: grid;
+  row-gap: 14px;
+}
+@container (min-width: 480px) and (max-height: 360px) {
+  .termsLists {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+  }
+}
+
+/* ── MockCheck rows ─────────────────────────────────────────────────────────────────────────────── */
+.checkRow {
+  padding-block: 10px;
+}
+.fix {
+  margin-top: 6px;
+}
+@container (max-height: 360px) {
+  .checkRow {
+    padding-block: 7px;
+  }
+  .fix {
+    margin-top: 4px;
+  }
+}
+
+/* ── The carousel rail (MockPicks cards): the rail runs past the panel's own edge ───────────────── */
+.rail {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+}
+.pick {
+  width: 256px;
+}
+.pickTile {
+  height: 112px;
+}
+@container (max-height: 360px) {
+  .pickTile {
+    height: 92px;
+  }
+}
+
+/* ── MockPicks rows: one line on a wide card; under 400px the share and chip drop under the names ─ */
+.rows {
+  container-type: inline-size;
+}
+.pickRow {
+  align-items: center;
+}
+.pickRowBody {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+}
+.pickRowBody > :first-child {
+  flex: 1 1 auto;
+}
+@container (max-width: 400px) {
+  .pickRow {
+    align-items: flex-start;
+  }
+  .pickRowBody {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 6px;
+    padding-top: 2px;
+  }
+  .pickRowBody > :first-child {
+    align-self: stretch;
+  }
+}
+
+/* ── ShareScale: the figure fits its column (WP4 request 1). The root is the inline-size container. ─ */
+.share {
+  container-type: inline-size;
+}
+.shareFigure {
+  font-size: min(clamp(64px, 9vw, 132px), 23cqi);
+  margin-inline-start: -0.05em;
+}
+/* The optical pull sets the tabular "1"'s side bearing on the eyebrow's edge (as WP4 does for its
+   figures); in RTL the figure's far edge is the "%", which needs none. */
+:global([dir="rtl"]) .shareFigure {
+  margin-inline-start: 0;
+}
+.dot {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.dot[data-on="1"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swap > * {
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .ghost {
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .arrive {
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.3s var(--ease-out);
+  }
+  .arrive[data-slow] {
+    transition-duration: 0.4s;
+  }
+  .rise {
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.4s var(--ease-out);
+  }
+  .grow {
+    transition: transform 0.6s var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+  .enter {
+    animation: mk-enter 0.3s var(--ease-out) both;
+  }
+  .dot {
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.3s var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+  /* PayoutRail: a glyph waxes into its phase rather than cutting to it. */
+  .payout :global(.moon circle) {
+    transition: fill-opacity 0.32s var(--ease-out);
+  }
+}
+
+@keyframes mk-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

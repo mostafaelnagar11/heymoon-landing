@@ -1,0 +1,7 @@
+node_modules
+dist
+.ssr
+sourcemaps
+.DS_Store
+*.local
+.env

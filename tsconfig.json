@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "bun"],
+    "paths": {
+      "@heymoon/web-kit/i18n": ["./src/kit/i18n.ts"],
+      "@heymoon/web-kit/routes": ["./src/kit/routes.ts"],
+      "@heymoon/web-kit/visitor": ["./src/kit/visitor/index.ts"],
+      "@heymoon/web-kit/api/session": ["./src/kit/api/index.ts"],
+      "@heymoon/web-kit/ui/language-button": ["./src/kit/language-button.tsx"],
+      "@heymoon/web-kit/navigate": ["./src/kit/navigate.ts"],
+      "@moontech-org/tool-web-core/toast": ["./src/kit/toast.ts"],
+      "@moontech-org/tool-web-core/ui/icon": ["./src/kit/icon.tsx"]
+    }
+  },
+  "include": ["src", "scripts", "vite.config.ts"]
+}

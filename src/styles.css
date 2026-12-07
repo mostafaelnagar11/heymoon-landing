@@ -1,0 +1,22 @@
+@import "tailwindcss";
+/* The shared design tokens (tool-web-core), then the landing's own. */
+@import "./kit/styles/theme.css";
+@import "./site/theme.css";
+
+@source "./site";
+@source "./kit";
+@source "./NotFound.tsx";
+
+/* The app's colours the landing borrows (apps/web globals.css in the monorepo). */
+@theme {
+  --color-ink: #191234;
+  --color-ink-soft: #4a4463;
+  --color-ink-faint: #8b87a0;
+  --color-brand: #4d2fb0;
+  --color-brand-hover: #3f2596;
+  --color-paper: #fcfbf8;
+  --color-wash: #f1edfb;
+  --color-track: #efebfc;
+  --color-good: #059669;
+  --color-good-deep: #047857;
+}

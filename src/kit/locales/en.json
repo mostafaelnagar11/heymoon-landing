@@ -1,0 +1,13 @@
+{
+  "language": {
+    "switch": "العربية"
+  },
+  "connectivity": {
+    "message": "Connectivity issues, stay tuned.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "message": "This page doesn't exist.",
+    "home": "Go home"
+  }
+}

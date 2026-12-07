@@ -1,0 +1,317 @@
+{
+  "site": {
+    "shared": {
+      "metaDescription": "Seven AI agents run creator campaigns end to end, for brands and for creators.",
+      "switchLabel": "Who HeyMoon is for",
+      "switchOptions": {
+        "brands": "Brands",
+        "creators": "Creators"
+      },
+      "announce": {
+        "brands": "Showing HeyMoon for brands.",
+        "creators": "Showing HeyMoon for creators."
+      },
+      "skip": "Skip to content",
+      "pause": "Pause animations",
+      "sampleRun": "A sample run",
+      "runAgain": "Run it again",
+      "close": "Close",
+      "reading": "Reading",
+      "waiting": "Waiting",
+      "signature": "HeyMoon.AI, a Saudi company",
+      "stages": [
+        "Intake",
+        "Matching",
+        "Safety",
+        "Creative",
+        "Activation",
+        "Optimization",
+        "Learning"
+      ],
+      "footerNav": "Site",
+      "footerLinks": {
+        "brands": "Brands",
+        "creators": "Creators",
+        "dashboard": "Login",
+        "continue": "Continue chat"
+      },
+      "creatorsSoon": "HeyMoon for creators opens soon.",
+      "language": "العربية",
+      "privacy": {
+        "lead": "By continuing, you agree to the",
+        "terms": "Terms and Conditions"
+      }
+    },
+    "brands": {
+      "meta": {
+        "title": "HeyMoon.AI for brands",
+        "description": "Paste your store link. HeyMoon builds a complete creator campaign around what you sell, and guarantees the sales."
+      },
+      "h1": {
+        "sentence": "A campaign in fifteen seconds. Sales, guaranteed.",
+        "desktop": ["A campaign in fifteen seconds.", "Sales, guaranteed."],
+        "phone": ["A campaign in", "fifteen seconds.", "Sales, guaranteed."]
+      },
+      "field": {
+        "label": "Your store link or brand name",
+        "placeholder": "yourstore.com",
+        "cta": "Start",
+        "going": "Reading",
+        "invalid": "Type your store link or your brand's name.",
+        "failed": "HeyMoon could not start the chat. Try again.",
+        "ready": "Signed in · your chat is ready",
+        "signedInPlain": "You're signed in",
+        "continue": "Continue chat",
+        "notYou": "Not {{store}}?",
+        "notYouPlain": "Not your brand?",
+        "anotherStore": "Start with another store",
+        "fresh": "Enter the new brand's store above. You'll sign in with a fresh code.",
+        "freshCancel": "Cancel",
+        "askNote": "{{store}} is a different brand.",
+        "askContinue": "Back to {{store}}",
+        "askStart": "Sign in with {{store}}"
+      },
+      "chips": [
+        "No forms to fill in",
+        "No brief to write",
+        "No agency to manage"
+      ],
+      "nav": {
+        "dashboard": "Login",
+        "continue": "Continue chat",
+        "start": "Start"
+      },
+      "work": {
+        "h2": "One link. The whole campaign.",
+        "sub": "Paste your store link. HeyMoon builds a complete creator campaign around what you sell, and guarantees the sales.",
+        "acts": [
+          {
+            "title": "HeyMoon reads your store",
+            "body": "Catalogue, prices, voice and markets. In about fifteen seconds."
+          },
+          {
+            "title": "See everything. Before you pay anything.",
+            "body": "The whole campaign, built and priced before you approve it: the markets, the creators, the budget and the brief."
+          },
+          {
+            "title": "Start small. Scale on results.",
+            "body": "Your first campaign is {{pay}}, the same for every brand. The next is offered only when this one reaches {{unlockPct}}% of its target."
+          }
+        ],
+        "stamp": "Store details in",
+        "try": "Try it with your store",
+        "summary": "A sample run on {{url}}. {{readAgents}} agents read the store in {{readSeconds}} seconds, then {{buildAgents}} agents build the plan. {{phase}} is {{pay}}. Markets: {{markets}}. {{creators}} creators."
+      },
+      "run": {
+        "h2": "From a link to a live campaign.",
+        "sub": "Four steps. You decide at one of them, and it ends on the number HeyMoon guaranteed.",
+        "creditLabel": "Done by",
+        "steps": [
+          {
+            "title": "Paste your store link",
+            "body": "HeyMoon reads the catalogue, the prices, the voice and the markets it already ships to.",
+            "credit": "MoonShot AI"
+          },
+          {
+            "title": "The plan arrives, priced",
+            "body": "Markets, creators, products and the brief, with the sales figure it guarantees. Change anything.",
+            "credit": "MoonMatch AI"
+          },
+          {
+            "title": "You start Phase 1",
+            "body": "One payment, the same for every brand. Nothing after it is charged or committed.",
+            "credit": "You"
+          },
+          {
+            "title": "The sales land on the number",
+            "body": "Three phases run to the sales HeyMoon guaranteed on your budget: 1x, then 2x, then 3x.",
+            "credit": "MoonScore AI"
+          }
+        ]
+      },
+      "number": {
+        "h2": "Every campaign is built to generate sales.",
+        "body": "Before you pay, you see the sales figure the plan is built around. Then the agents run every phase toward it.",
+        "eyebrow": "Guaranteed sales",
+        "figureNote": "{{budget}} across three phases, at {{multiples}}",
+        "roasH2": "1x, 2x, 3x. HeyMoon signs every phase.",
+        "roasBody": "Every phase carries its own guarantee, the same for every brand: $1,000 at 1x, $2,000 at 2x and $3,000 at 3x. Nothing to size, and nothing to negotiate.",
+        "climb": "It climbs as the campaign earns it",
+        "chip": "P{{phase}} {{multiple}}",
+        "dialLabel": "Guaranteed ROAS",
+        "dialNote": "1x, 2x and 3x, blended",
+        "shortH2": "Miss the ROAS? Get back the share you missed.",
+        "shortBody": "If a phase closes under the sales it guaranteed, HeyMoon refunds the same share of what you paid for it. Creators are only paid out of the sales they bring in, so the share that didn't sell is the share that comes back.",
+        "shortNote": "The second phase is {{phaseBudget}} at {{multiple}}: {{guaranteed}} in sales, guaranteed. Close at {{made}}, {{reached}} of it, and {{missed}} of the {{phaseBudget}} comes back: {{refund}}.",
+        "shortMade": "Sales the phase made",
+        "shortPays": "The share it missed",
+        "shortExample": "An example, not a forecast."
+      },
+      "agents": {
+        "h2": "Seven agents run the campaign.",
+        "body": "Each one owns a stage, and each one signs the work it did."
+      },
+      "connects": {
+        "h2": "Connects to the store you already have.",
+        "body": "One tap, after you pay. It reads the orders that use a creator's code, and nothing else."
+      },
+      "close": {
+        "h2": "Paste your store link.",
+        "h2Phone": ["Paste your", "store link."],
+        "note": "Nothing is charged. Nothing is published. Not until you say so."
+      },
+      "promo": {
+        "headline": "Watch {{agents}} agents build a campaign",
+        "cta": "Try it with your store"
+      }
+    },
+    "creators": {
+      "meta": {
+        "title": "HeyMoon.AI for creators",
+        "description": "Paste your handle. HeyMoon tells you which live campaigns want somebody like you, and each one pays you a share of the orders your posts bring in."
+      },
+      "h1": {
+        "sentence": "Your posts already sell. Take a cut of it.",
+        "desktop": ["Your posts already sell.", "Take a cut of it."],
+        "phone": ["Your posts", "already sell.", "Take a cut of it."]
+      },
+      "field": {
+        "label": "Your Instagram or TikTok handle",
+        "placeholder": "yourhandle",
+        "cta": "Start",
+        "going": "Reading",
+        "invalid": "Paste your Instagram or TikTok handle, or the link to your profile."
+      },
+      "chips": [
+        "No sign-up to start",
+        "No agency in the middle",
+        "Paid on time"
+      ],
+      "track": ["Campaign matched", "Held for you", "Orders counted", "Paid"],
+      "heroCard": "Your share for this week is on its way",
+      "nav": {
+        "dashboard": "Login",
+        "start": "Start"
+      },
+      "work": {
+        "h2": "One handle. Every campaign that fits.",
+        "sub": "Paste your Instagram or TikTok handle. HeyMoon reads your work and brings the live campaigns that fit. Each pays a share of every order you bring in.",
+        "acts": [
+          {
+            "title": "HeyMoon reads your grid",
+            "body": "What you post, where your audience is and how you sound on camera. In about fifteen seconds."
+          },
+          {
+            "title": "Matched on influence. Not on size.",
+            "body": "Where your audience is, how much of your grid is your own work, how steadily you post and who the brand asked for."
+          },
+          {
+            "title": "Up to three, Pre-qualified.",
+            "body": "Those you join outright, with no brand review. Every other campaign is a request the brand answers."
+          }
+        ],
+        "stamp": "Your grid in",
+        "try": "Try it with your handle",
+        "summary": "A sample run on {{handle}}. {{readers}} agents read the profile in {{readSeconds}} seconds. {{count}} campaigns come back {{level}}: {{picks}} of every order.",
+        "pick": "{{brand}} at {{share}}%"
+      },
+      "run": {
+        "h2": "From a handle to a live post.",
+        "sub": "Four steps. The agents read, match and check. Joining and reporting are yours.",
+        "creditLabel": "Done by",
+        "steps": [
+          {
+            "title": "Paste your handle",
+            "body": "Five agents read your last thirty posts, where your audience is, how you talk on camera and which brands are already in your grid.",
+            "credit": "You, then {{readers}} agents"
+          },
+          {
+            "title": "Your matches arrive",
+            "body": "Each shows where it runs and the share of every order it pays. Up to three you join outright.",
+            "credit": "MoonMatch AI"
+          },
+          {
+            "title": "You join the campaign",
+            "body": "Choose how often you can post, then read what you agree to and, in the same weight, what you do not.",
+            "credit": "You"
+          },
+          {
+            "title": "Post it, then report it",
+            "body": "You post from your own account, then submit the ad. MoonWriter AI checks it against the brief and names anything missing. Once it's accepted, it counts toward your payout.",
+            "credit": "You, then MoonWriter AI"
+          }
+        ]
+      },
+      "number": {
+        "h2": "When do you get paid?",
+        "body": "Each brand funds its phase before the brief is written, and HeyMoon holds it. Orders on your code and link are counted weekly, and your share of the ones that cleared is paid that week.",
+        "eyebrow": "Your payout is paid",
+        "figure": "Weekly",
+        "note": "On the orders your code and link carried, once they cleared.",
+        "rail": ["Funded", "Held for you", "Orders counted", "Paid"],
+        "shareH2": "The brand sets the payout. You bring the orders.",
+        "shareBody": "Each campaign's share of the order value is set by its brand before anyone joins. Nothing to negotiate: a quiet week pays less, and a good one pays more.",
+        "counted": "Every order is counted through",
+        "chips": ["Your code", "Your tracking link"],
+        "shareFigure": "{{min}} to {{max}}%",
+        "shareLabel": "Payout on every order",
+        "shareNote": "One dot for each of the {{count}} campaigns live today.",
+        "shareNoteFallback": "One dot for each campaign in this example.",
+        "shareSpoken": "Shares of every order across {{total}} live campaigns, from {{min}}% to {{max}}%: {{counts}}.",
+        "shareSpokenFallback": "Shares of every order across the campaigns in this example, from {{min}}% to {{max}}%: {{counts}}.",
+        "shareCount": "{{count}} at {{pct}}%"
+      },
+      "agents": {
+        "h2": "Seven agents. None of them can act as you.",
+        "body": "Each one owns a stage and puts its name to what it did.",
+        "locked": "Locked for every agent"
+      },
+      "connects": {
+        "h2": "Your handle is all it needs.",
+        "body": "Instagram or TikTok. Nothing to connect to start, and HeyMoon holds no password to any account you have."
+      },
+      "close": {
+        "h2": "Paste your handle.",
+        "h2Phone": ["Paste your", "handle."],
+        "note": "No agent posts for you. No agent signs for you. No screen changes that."
+      },
+      "promo": {
+        "headline": "Watch HeyMoon read a grid",
+        "cta": "Try it with your handle"
+      }
+    },
+    "labels": {
+      "brands": {
+        "guaranteed": "Guaranteed",
+        "youPay": "You pay",
+        "markets": "Markets",
+        "creators": "Creators",
+        "dueToday": "Due today",
+        "vat": "{{budget}} + {{vat}} VAT",
+        "card": "•••• {{last4}}",
+        "pay": "Pay {{total}}",
+        "salesGuaranteed": "Sales, guaranteed",
+        "phase": "Phase {{n}}",
+        "start": "Start"
+      },
+      "creators": {
+        "readingProfile": "Reading your profile",
+        "why": "Why HeyMoon matched you",
+        "requestToJoin": "Request to join",
+        "tiersRest": "{{n}} more, each a request to join",
+        "ofEveryOrder": "of every order",
+        "ofEveryOrderYou": "of every order you bring in",
+        "join": "Join {{brand}}",
+        "prequalifiedJoins": "You're Pre-qualified. Pressing it joins you.",
+        "agreeing": "You're agreeing to",
+        "notAgreeing": "You're not",
+        "joinCta": "Join Campaign",
+        "preUpload": "Pre-upload Check",
+        "checkLine": "{{product}} · {{brand}} · due in {{dueIn}}",
+        "fix": "Fix:",
+        "toFix": "{{n}} to fix",
+        "start": "Start"
+      }
+    }
+  }
+}

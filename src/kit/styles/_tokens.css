@@ -1,0 +1,185 @@
+/* GENERATED FILE - do not edit by hand.
+   Source: tokens/tokens.json | Generator: scripts/build-tokens.ts
+   To change a token, edit tokens.json and run `bun run build:tokens`. */
+
+:root {
+  /* primary */
+  --color-primary-50: #f0eeff;
+  --color-primary-100: #f4f2f8;
+  --color-primary-200: #e9e4f8;
+  --color-primary-300: #b6abd8;
+  --color-primary-400: #8273b8;
+  --color-primary-500: #4d2fb0;
+  --color-primary-600: #0c081c;
+  --color-primary-900: #020a33;
+  /* neutral */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  --color-neutral-white: #ffffff;
+  --color-neutral-black: #000000;
+  /* slate */
+  --color-slate-200: #e6e8eb;
+  --color-slate-400: #9aa3af;
+  --color-slate-600: #3a414c;
+  --color-slate-700: #2a2f37;
+  --color-slate-800: #1f242b;
+  --color-slate-900: #171a1f;
+  --color-slate-950: #0f1115;
+  /* orange */
+  --color-orange-50: #fffcf7;
+  --color-orange-100: #fff8eb;
+  --color-orange-200: #ffe3b0;
+  --color-orange-300: #ffcc75;
+  --color-orange-400: #ffb23b;
+  --color-orange-500: #ff9500;
+  --color-orange-600: #cc7c00;
+  --color-orange-700: #996000;
+  --color-orange-800: #664200;
+  --color-orange-900: #332200;
+  /* brand1 */
+  --color-brand1-50: #fffafe;
+  --color-brand1-100: #f2e4ef;
+  --color-brand1-200: #e5cfe1;
+  --color-brand1-300: #d4aaca;
+  --color-brand1-400: #c790ba;
+  --color-brand1-500: #ad5c9a;
+  --color-brand1-600: #914d7b;
+  --color-brand1-700: #763f69;
+  --color-brand1-800: #5a3050;
+  --color-brand1-900: #3e2137;
+  /* brand2 */
+  --color-brand2-50: #fffcf7;
+  --color-brand2-100: #fff5db;
+  --color-brand2-200: #ffe3b0;
+  --color-brand2-300: #ffcc75;
+  --color-brand2-400: #ffb23b;
+  --color-brand2-600: #cc7c00;
+  /* blue */
+  --color-blue-100: #ebeffa;
+  --color-blue-200: #dde3f7;
+  --color-blue-300: #abbced;
+  --color-blue-400: #6e82fe;
+  --color-blue-500: #007aff;
+  --color-blue-600: #5879da;
+  --color-blue-700: #2c51be;
+  --color-blue-800: #223f9a;
+  --color-blue-900: #132559;
+  /* green */
+  --color-green-100: #ecfdf5;
+  --color-green-400: #34d399;
+  --color-green-500: #047857;
+  --color-green-800: #064e3b;
+  /* system */
+  --color-system-green: #16a34a;
+  --color-system-green-dark: #30d158;
+  --color-system-red: #ff3b30;
+  --color-system-red-dark: #ff453a;
+  --color-system-orange: #d97706;
+  --color-system-orange-dark: #ff9f0a;
+  --color-system-blue: #007aff;
+  --color-system-blue-dark: #0a84ff;
+  /* red */
+  --color-red-100: #fde6e6;
+  --color-red-200: #fbd4d4;
+  --color-red-400: #f87171;
+  --color-red-500: #d20000;
+  --color-red-700: #a30000;
+  /* heymoon */
+  --color-heymoon-canvas: #fbfafe;
+  --color-heymoon-ink: #12151b;
+  --color-heymoon-haze: #f4f2fa;
+  --color-heymoon-wash: #f8f7fd;
+  --color-heymoon-lilac: #f5f3fd;
+  --color-heymoon-rose: #fbf1f8;
+  --color-heymoon-track: #f1eefb;
+  --color-heymoon-violet: #5b3bc4;
+  --color-heymoon-mid: #6848d1;
+  --color-heymoon-orchid: #7a47ce;
+  --color-heymoon-glow: #a65fed;
+  --color-heymoon-lavender: #a78bfa;
+  --color-heymoon-blush: #f4a8d8;
+  --color-heymoon-blush-deep: #c2418b;
+
+  /* semantic */
+  --color-success: var(--color-green-500);
+  --color-success-light: var(--color-green-100);
+  --color-error: var(--color-red-500);
+  --color-error-light: var(--color-red-100);
+  --color-warning: var(--color-orange-500);
+  --color-warning-light: var(--color-orange-100);
+  --color-warning-text: var(--color-orange-700);
+  --color-info: var(--color-blue-500);
+  --color-info-light: var(--color-blue-100);
+  --color-info-text: var(--color-blue-700);
+  --color-error-text: var(--color-red-700);
+  --color-primary-text: var(--color-primary-500);
+  --color-ink: #26282d;
+  --color-ink-muted: #6b6f76;
+  --color-primary-hover: #3f2596;
+  --color-accent-dark: #322e3f;
+  --color-border-secondary: #d5d2e7;
+  --color-line: #0000000d;
+  --color-line-strong: #00000033;
+  --color-line-dark: #ffffff12;
+  --color-line-strong-dark: #ffffff2e;
+  --color-fill: #0000000f;
+  --color-fill-dark: #ffffff1a;
+  --color-raised-dark: #1c1c1c;
+  --color-ink-strong: #171717;
+  --color-surface-sidebar: #f5f5f6;
+  --color-page-dark: #131415;
+  --color-card-dark: #17181a;
+  --color-sidebar-dark: #101112;
+  --color-ink-dark: #e3e4e6;
+  --color-ink-muted-dark: #8a8f98;
+  --color-line-faint: #0000000b;
+  --color-line-faint-dark: #ffffff0e;
+  --color-sidebar-glow: #ffffffe6;
+  --color-edge-top: #0000001c;
+  --color-edge-low: #00000009;
+  --color-edge-top-dark: #ffffff29;
+  --color-edge-low-dark: #ffffff0a;
+  --color-sidebar-glow-dark: #ffffff0a;
+  --color-inset-line-dark: #ffffff0d;
+  --color-inset-fill-dark: #ffffff03;
+
+  /* radius */
+  --radius: 0.5rem;
+
+  /* shadow */
+  --shadow-xs: 0 2px 5px -1px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 32px -12px rgba(0, 0, 0, 0.14);
+  --shadow-xl: 0 24px 56px -22px rgba(0, 0, 0, 0.3);
+  --shadow-brand: 0 16px 34px -12px rgba(77, 47, 176, 0.6);
+  --shadow-heymoon-card: 0 1px 2px rgba(18, 21, 27, 0.05);
+  --shadow-heymoon-glass:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(77, 47, 176, 0.06),
+    0 1px 2px rgba(25, 18, 52, 0.04), 0 30px 60px -40px rgba(77, 47, 176, 0.35);
+  --shadow-heymoon-lift:
+    0 0 0 1px rgba(77, 47, 176, 0.06), 0 1px 2px rgba(25, 18, 52, 0.05), 0 8px
+    20px -10px rgba(77, 47, 176, 0.28);
+  --shadow-heymoon-pri: 0 8px 20px -8px rgba(77, 47, 176, 0.6);
+  --shadow-heymoon-pop: 0 24px 60px -20px rgba(18, 21, 27, 0.35);
+
+  /* type scale */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+
+  /* easing */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+}

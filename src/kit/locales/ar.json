@@ -1,0 +1,13 @@
+{
+  "language": {
+    "switch": "English"
+  },
+  "connectivity": {
+    "message": "هناك مشكلة في الاتصال، ترقّبوا.",
+    "retry": "حاول مرة أخرى"
+  },
+  "notFound": {
+    "message": "هذه الصفحة غير موجودة.",
+    "home": "العودة إلى الرئيسية"
+  }
+}

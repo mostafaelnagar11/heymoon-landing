@@ -1,0 +1,20 @@
+# HeyMoon.AI
+
+> Agentic AI for influencer marketing, for ecommerce in Saudi Arabia and the UAE. Paste your store link. HeyMoon builds a complete creator campaign around what you sell, and guarantees the sales.
+
+HeyMoon.AI is a Saudi company. The site is in Arabic (default) and English.
+
+## How it works
+
+- Paste your store link: HeyMoon reads the catalogue, the prices, the voice and the markets it already ships to.
+- The plan arrives, priced: markets, creators, products and the brief, with the sales figure it guarantees. Change anything.
+- You start Phase 1: one payment, the same for every brand. Nothing after it is charged or committed.
+- The sales land on the number: three phases run to the sales HeyMoon guaranteed on your budget: 1x, then 2x, then 3x.
+- If a phase closes under the sales it guaranteed, HeyMoon refunds the same share of what you paid for it.
+- Seven agents run the campaign. Each one owns a stage (intake, matching, safety, creative, activation, optimization, learning), and each one signs the work it did.
+- Connects to the store you already have (Salla, Zid, Shopify, Magento). It reads the orders that use a creator's code, and nothing else.
+
+## Pages
+
+- [HeyMoon.AI (Arabic)](https://heymoon.ai/): the landing page for brands, in Arabic
+- [HeyMoon.AI (English)](https://heymoon.ai/en): the landing page for brands, in English

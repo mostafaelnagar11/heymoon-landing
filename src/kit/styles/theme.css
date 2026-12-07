@@ -1,0 +1,753 @@
+/* Palette, semantic aliases and radius are generated from tokens/tokens.json.
+   The @theme / :root / .dark blocks below are Tailwind specific mappings, kept by hand. */
+/* Geist (OFL), shipped with the package so every app gets the same face
+   without loading it itself: one variable file per subset, weights 100-900. */
+@import "./_tokens.css";
+@import "./_theme-palette.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-ui);
+  /* The previous face, kept as a utility for screens that still ask for it. */
+  --font-figtree: var(--font-figtree);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-status-success: var(--status-success);
+  --color-status-error: var(--status-error);
+  --color-status-warning: var(--status-warning);
+  --color-status-info: var(--status-info);
+  /* Table lines and the selected row (data-table): border-table-line,
+     bg-row-selected, bg-row-selected-hover. */
+  --color-table-line: var(--table-line);
+  --color-row-selected: var(--row-selected);
+  --color-row-selected-hover: var(--row-selected-hover);
+  --color-inset-line: var(--inset-line);
+  --color-inset-fill: var(--inset-fill);
+}
+
+/* The fake caret in an InputOTP slot. The package does not ship
+   tw-animate-css, so a keyframe a component needs is defined here; overlays
+   use Base UI's data-starting-style / data-ending-style transitions instead. */
+@theme {
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+:root {
+  --font-geist: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono:
+    "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+  --font-figtree: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  /* The interface face: Geist, unless a theme sets its own (HeyMoon). */
+  --font-ui: var(--font-geist);
+
+  /* shadcn semantic tokens */
+  /* Softer surfaces, after Linear: hierarchy from tone rather than lines. The
+     content is the white page and the sidebar recedes (grey); ink is a soft
+     near-black, secondary text a cool grey, and every hairline is light.
+     Borders are a translucent black, so a line reads equally faint on the
+     page, a card or a tinted row. */
+  --background: var(--color-neutral-white);
+  --foreground: var(--color-ink);
+  --card: var(--color-neutral-white);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-neutral-white);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-neutral-white);
+  --secondary: var(--color-neutral-100);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-neutral-100);
+  --muted-foreground: var(--color-ink-muted);
+  /* Highlight, hover and selection: a neutral fill, not a brand tint. Brand
+     colour is for the leading action and for controls that are on. */
+  --accent: var(--color-fill);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-red-500);
+  --border: var(--color-line);
+  --input: var(--color-line-strong);
+  --ring: var(--color-primary-400);
+  --chart-1: var(--color-primary-500);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-system-green);
+  --chart-4: var(--color-orange-500);
+  --chart-5: var(--color-brand1-500);
+  /* Status colour for icons, dots and fills: lively, after the platform's
+     system colours, at the 3:1 a meaningful glyph needs (Apple's own green
+     and orange are 2.2:1 on white, so those two are a step deeper). Small
+     text keeps the darker *-text tokens. */
+  --status-success: var(--color-system-green);
+  --status-error: var(--color-system-red);
+  --status-warning: var(--color-system-orange);
+  --status-info: var(--color-system-blue);
+  --sidebar: var(--color-surface-sidebar);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-primary-500);
+  --sidebar-primary-foreground: var(--color-neutral-white);
+  --sidebar-accent: var(--color-fill);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-primary-400);
+  /* Table row lines, fainter than --border: a list reads as rows, not a grid. */
+  --table-line: var(--color-line-faint);
+  /* A selected row is a faint brand tint, not the grey accent fill: the
+     ticked checkbox already says it is picked, and with a whole page
+     selected the grey turned the table into one block. */
+  --row-selected: color-mix(in oklab, var(--primary) 4%, transparent);
+  --row-selected-hover: color-mix(in oklab, var(--primary) 7%, transparent);
+  /* The sidebar's light pooled in its top-left corner, and the inset content
+     pane's edge: brightest at the top, fading as it runs down (sidebar). */
+  --sidebar-glow: var(--color-sidebar-glow);
+  --inset-edge-top: var(--color-edge-top);
+  --inset-edge-low: var(--color-edge-low);
+  --inset-line: var(--border);
+  --inset-fill: var(--background);
+}
+
+/* Dark surfaces are near-neutrals with the faintest cool lean (#131415 page,
+   #17181a cards), not the blue-grey `slate` ramp nor the primary ramp: either
+   tint reads as a cast across a whole screen. Brand colour stays on the
+   elements that carry meaning (primary, ring, accent). Borders are
+   translucent white. */
+.dark {
+  --background: var(--color-page-dark);
+  --foreground: var(--color-ink-dark);
+  --card: var(--color-card-dark);
+  --card-foreground: var(--color-ink-dark);
+  /* A raised layer is a step lighter than the card it floats over, so a menu
+     still reads as above it where its shadow disappears on black; only a
+     step, or a dialog becomes a grey slab. Modals get their lift from the
+     darker backdrop instead (dark:bg-black/60). */
+  --popover: var(--color-raised-dark);
+  --popover-foreground: var(--color-ink-dark);
+  --primary: var(--color-primary-400);
+  --primary-foreground: var(--color-neutral-white);
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-ink-dark);
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-ink-muted-dark);
+  /* Highlight, hover and selection: translucent white, the same neutral the
+     light theme uses in black. */
+  --accent: var(--color-fill-dark);
+  --accent-foreground: var(--color-ink-dark);
+  /* red-500 is 3.5:1 on the dark page; red-400 reads as red and carries text. */
+  --destructive: var(--color-red-400);
+  --border: var(--color-line-dark);
+  --input: var(--color-line-strong-dark);
+  --ring: var(--color-primary-300);
+  --chart-1: var(--color-primary-400);
+  --chart-2: var(--color-blue-400);
+  --chart-3: var(--color-system-green-dark);
+  --chart-4: var(--color-orange-400);
+  --chart-5: var(--color-brand1-400);
+  --status-success: var(--color-system-green-dark);
+  --status-error: var(--color-system-red-dark);
+  --status-warning: var(--color-system-orange-dark);
+  --status-info: var(--color-system-blue-dark);
+  --sidebar: var(--color-sidebar-dark);
+  --sidebar-foreground: var(--color-ink-dark);
+  --sidebar-primary: var(--color-primary-400);
+  --sidebar-primary-foreground: var(--color-neutral-white);
+  --sidebar-accent: var(--color-fill-dark);
+  --sidebar-accent-foreground: var(--color-ink-dark);
+  --sidebar-border: var(--color-line-dark);
+  --sidebar-ring: var(--color-primary-300);
+  --table-line: var(--color-line-faint-dark);
+  --row-selected: color-mix(in oklab, var(--primary) 8%, transparent);
+  --row-selected-hover: color-mix(in oklab, var(--primary) 12%, transparent);
+  /* A fainter glow; the inset pane's edge is a plain line and a dark ring in
+     this theme (sidebar), not the fading gradient. */
+  --sidebar-glow: var(--color-sidebar-glow-dark);
+  --inset-edge-top: var(--color-edge-top-dark);
+  --inset-edge-low: var(--color-edge-low-dark);
+  --inset-line: var(--color-inset-line-dark);
+  --inset-fill: var(--color-inset-fill-dark);
+
+  /* Status and brand text. The light values (red-500, green-500, the *-700
+     text steps, primary-500) fall to 2-3.3:1 on the #171717 card, so the
+     colours that carry text step up to the 400/300 ramp here: red-400 6.5:1,
+     green-400 9.3:1, orange-400 10:1, blue-400 5.4:1, blue-300 9.5:1,
+     primary-300 8.4:1 on the card. `warning` (#ff9500, 8.2:1) already reads.
+     A solid status fill under white text needs its own dark: sibling.
+     The -light fills become a 15% tint of the status colour, so the usual
+     `bg-error-light text-error` pair stays legible (4.9-7:1) instead of
+     putting the lighter text on a pale slab. */
+  --color-success: var(--color-green-400);
+  --color-success-light: color-mix(
+    in oklab,
+    var(--color-green-400) 15%,
+    transparent
+  );
+  --color-error: var(--color-red-400);
+  --color-error-light: color-mix(
+    in oklab,
+    var(--color-red-400) 15%,
+    transparent
+  );
+  --color-error-text: var(--color-red-400);
+  --color-warning-light: color-mix(
+    in oklab,
+    var(--color-orange-500) 15%,
+    transparent
+  );
+  --color-warning-text: var(--color-orange-400);
+  --color-info: var(--color-blue-400);
+  --color-info-light: color-mix(
+    in oklab,
+    var(--color-blue-400) 15%,
+    transparent
+  );
+  --color-info-text: var(--color-blue-300);
+  --color-primary-text: var(--color-primary-300);
+}
+
+/* The material of a floating layer (menus, popovers, select and combobox
+   lists): the popover colour at 82% over a blur of what lies beneath, as the
+   platform draws its menus. Thick enough that text on it keeps its contrast;
+   opaque under reduced transparency. Modal surfaces (dialog, sheet) stay
+   solid, as the platform's sheets do. */
+@utility bg-material {
+  background-color: color-mix(in oklab, var(--popover) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  /* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, shipped in Chromium 118; browsers without it skip the block. */
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--popover);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THEME: HEYMOON (DESIGN.md › Themes › HeyMoon)
+   HeyMoon's own look on the same components: a near-white violet ground
+   with an aurora at the top, frosted glass for what floats (the message
+   box, the bar, the steps), white cards on a hairline, rounder shapes,
+   Figtree at 14px, and the brand gradient on the one leading action and
+   the agent's mark. Set `data-theme="heymoon"` on <html> (portals render
+   under <body>, so the theme must sit above them). Light only for now.
+   ═══════════════════════════════════════════════════════════════════════ */
+[data-theme="heymoon"] {
+  --font-ui: var(--font-figtree);
+  --background: var(--color-heymoon-canvas);
+  --foreground: var(--color-heymoon-ink);
+  --card: var(--color-neutral-white);
+  --card-foreground: var(--color-heymoon-ink);
+  --popover: var(--color-neutral-white);
+  --popover-foreground: var(--color-heymoon-ink);
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-neutral-white);
+  --secondary: var(--color-heymoon-haze);
+  --secondary-foreground: var(--color-heymoon-ink);
+  --muted: var(--color-heymoon-wash);
+  /* Black at 60% over the canvas: about 5.9:1. */
+  --muted-foreground: color-mix(
+    in oklab,
+    var(--color-neutral-black) 60%,
+    var(--color-heymoon-canvas)
+  );
+  /* Hover, highlight and the current item: the violet-tinted neutral the
+     theme's surfaces are made of, not a brand tint. */
+  --accent: var(--color-heymoon-haze);
+  --accent-foreground: var(--color-heymoon-ink);
+  --border: color-mix(in oklab, var(--color-heymoon-ink) 7%, transparent);
+  --input: color-mix(in oklab, var(--color-heymoon-ink) 16%, transparent);
+  --ring: var(--color-primary-500);
+  --table-line: color-mix(in oklab, var(--color-heymoon-ink) 6%, transparent);
+  /* The sidebar (HeyMoon's brand dashboard): the canvas (the floating panel
+     draws itself as glass, below), the haze for hover, no corner light. */
+  --sidebar: var(--color-heymoon-canvas);
+  --sidebar-foreground: var(--color-heymoon-ink);
+  --sidebar-primary: var(--color-primary-500);
+  --sidebar-primary-foreground: var(--color-neutral-white);
+  --sidebar-accent: var(--color-heymoon-haze);
+  --sidebar-accent-foreground: var(--color-heymoon-ink);
+  --sidebar-border: color-mix(
+    in oklab,
+    var(--color-heymoon-ink) 7%,
+    transparent
+  );
+  --sidebar-ring: var(--color-primary-500);
+  --sidebar-glow: transparent;
+  /* Rounder: lg 12 (controls), xl 18 (cards), 2xl 24 (glass, dialogs). */
+  --radius: 0.75rem;
+  /* Body and control text at 14px, as HeyMoon is set. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --shadow-sm: var(--shadow-heymoon-card);
+  --shadow-lg: var(--shadow-heymoon-lift);
+  --shadow-xl: var(--shadow-heymoon-pop);
+  /* The ground is the canvas with the aurora on it, so the theme reads even
+     before a page sets anything. */
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+}
+
+/* The aurora: a violet and a blush light at the top of the page, a faint
+   violet one at the foot. The page background only, behind opaque content;
+   static. Plain canvas under increased contrast, or without color-mix. */
+@utility bg-heymoon-aurora {
+  background-color: var(--background);
+  background-repeat: no-repeat;
+  @supports (color: color-mix(in oklab, red, red)) {
+    background-image:
+      radial-gradient(
+        36% 48% at 50% -6%,
+        color-mix(in oklab, var(--color-heymoon-lavender) 42%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        32% 42% at 82% -4%,
+        color-mix(in oklab, var(--color-heymoon-blush) 46%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        26% 34% at 28% 96%,
+        color-mix(in oklab, var(--color-heymoon-lavender) 12%, transparent),
+        transparent 72%
+      );
+  }
+  @media (prefers-contrast: more) {
+    background-image: none;
+  }
+}
+
+/* Glass: what floats over the page (the message box, the bar's strip, the
+   steps, a side panel). White at 72% over a blur, a white inner edge and a
+   violet hairline, so it reads as glass and not as a grey box. Opaque under
+   reduced transparency. Never on a card or other content. */
+@utility bg-heymoon-glass {
+  background-color: color-mix(
+    in oklab,
+    var(--color-neutral-white) 72%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-heymoon-glass);
+  /* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, shipped in Chromium 118; browsers without it skip the block. */
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-neutral-white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The brand gradient, for the agent's mark and an icon tile it lights. */
+@utility bg-heymoon-mark {
+  background-color: var(--color-heymoon-mid);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-mid),
+    var(--color-heymoon-blush-deep)
+  );
+  color: var(--color-neutral-white);
+}
+
+/* The leading action's fill: deep violet, a lit corner. White text on it is
+   7.9:1 at its lightest stop. */
+@utility bg-heymoon-action {
+  background-color: var(--color-primary-500);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-violet) 0%,
+    var(--color-primary-500) 100%
+  );
+  color: var(--color-neutral-white);
+}
+
+/* The one card that moves money: its sum on the promo gradient. */
+@utility bg-heymoon-promo {
+  background-color: var(--color-primary-500);
+  background-image: linear-gradient(
+    140deg,
+    var(--color-primary-500) 0%,
+    var(--color-heymoon-orchid) 55%,
+    var(--color-heymoon-blush-deep) 100%
+  );
+  color: var(--color-neutral-white);
+}
+
+/* The brand's own message: a pale violet-to-blush wash, ink text. */
+@utility bg-heymoon-bubble {
+  background-color: var(--color-heymoon-lilac);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-lilac),
+    var(--color-heymoon-rose)
+  );
+  color: var(--color-heymoon-ink);
+}
+
+/* The components, in the theme. Unlayered on purpose: a variant's own
+   utilities would otherwise win over the theme. */
+
+/* The leading action: the action gradient with its glow. */
+[data-theme="heymoon"]
+  :is(
+    [data-slot="button"],
+    [data-slot="button-link"]
+  )[data-button-variant="default"]:not(:disabled) {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-violet) 0%,
+    var(--color-primary-500) 100%
+  );
+  box-shadow: var(--shadow-heymoon-pri);
+}
+
+/* The brand's own bubble: the wash, not the solid fill. */
+[data-theme="heymoon"]
+  [data-slot="bubble"][data-variant="default"]
+  > [data-slot="bubble-content"] {
+  background-color: var(--color-heymoon-lilac);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-lilac),
+    var(--color-heymoon-rose)
+  );
+  color: var(--color-heymoon-ink);
+  border-end-end-radius: var(--radius-md);
+}
+
+/* The message box: one glass pill. */
+[data-theme="heymoon"] [data-slot="prompt-input"] {
+  border-color: transparent;
+  border-radius: 1.625rem;
+  background-color: color-mix(
+    in oklab,
+    var(--color-neutral-white) 72%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-heymoon-glass);
+}
+[data-theme="heymoon"] [data-slot="prompt-input-footer"] {
+  border-color: transparent;
+  background-color: transparent;
+}
+/* Send, once there is something to send: a round mark in the brand gradient. */
+[data-theme="heymoon"] [data-slot="prompt-input-submit"] {
+  border-radius: 9999px;
+}
+[data-theme="heymoon"]
+  [data-slot="prompt-input-submit"][type="submit"]:enabled {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-heymoon-mid),
+    var(--color-heymoon-blush-deep)
+  );
+  box-shadow: var(--shadow-heymoon-pri);
+}
+
+/* A card: white on a hairline with the faintest contact shadow. */
+[data-theme="heymoon"] [data-slot="card"] {
+  box-shadow: var(--shadow-heymoon-card);
+}
+
+/* The sidebar (`variant="floating"`): a frosted panel floating on the
+   page's light, 14px off the screen's edges, instead of a column ruled off
+   it. Its rows put each icon on a small tile of its own (SidebarMenuIcon);
+   the current row is a white pill lifted off the glass, its tile lit with
+   the brand gradient. */
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-variant="floating"]
+  [data-slot="sidebar-container"] {
+  padding-block: 0.875rem;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-variant="floating"]
+  [data-slot="sidebar-container"][data-side="left"] {
+  padding-left: 0.875rem;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-variant="floating"]
+  [data-slot="sidebar-container"][data-side="right"] {
+  padding-right: 0.875rem;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-variant="floating"]
+  [data-slot="sidebar-inner"] {
+  @apply bg-heymoon-glass;
+  background-image: none;
+  border-radius: 1.5rem;
+  padding-block: 1rem;
+}
+/* On a phone: the drawer, inset from the screen's edges, on the canvas. */
+[data-theme="heymoon"] [data-slot="sidebar"][data-mobile="true"] {
+  inset-block: 0.5rem;
+  height: auto;
+  border: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: var(--color-heymoon-canvas);
+  box-shadow: var(--shadow-heymoon-pop);
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-mobile="true"][data-side="left"] {
+  left: 0.5rem;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar"][data-mobile="true"][data-side="right"] {
+  right: 0.5rem;
+}
+[data-theme="heymoon"] [data-slot="sidebar-footer"] {
+  border-top-width: 0;
+}
+
+/* A row: 42px, the label in the secondary ink until it is pointed at. */
+[data-theme="heymoon"] [data-slot="sidebar-menu-button"] {
+  height: 2.625rem;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-button"]:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--color-neutral-white) 70%,
+    transparent
+  );
+  color: var(--foreground);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-button"][data-active] {
+  background-color: var(--color-neutral-white);
+  color: var(--foreground);
+  box-shadow: var(--shadow-heymoon-lift);
+}
+/* The icon's tile: haze at rest, the brand gradient on the current row. */
+[data-theme="heymoon"] [data-slot="sidebar-menu-icon"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5625rem;
+  background-color: var(--color-heymoon-haze);
+  color: var(--muted-foreground);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-icon"] > svg {
+  color: inherit;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar-menu-button"]:hover
+  > [data-slot="sidebar-menu-icon"] {
+  color: var(--foreground);
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar-menu-button"][data-active]
+  > [data-slot="sidebar-menu-icon"] {
+  @apply bg-heymoon-mark;
+}
+/* Sign out and the like: an error tint on hover, row and tile. */
+[data-theme="heymoon"]
+  [data-slot="sidebar-menu-button"][data-variant="destructive"]:hover {
+  background-color: color-mix(in oklab, var(--color-error) 6%, transparent);
+  color: var(--color-error);
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar-menu-button"][data-variant="destructive"]:hover
+  > [data-slot="sidebar-menu-icon"] {
+  background-color: color-mix(in oklab, var(--color-error) 8%, transparent);
+  color: var(--color-error);
+}
+
+/* The rows under a parent (the campaigns): on a guide line from the
+   parent's tile, the current one a white pill like a top-level row. No
+   marker on the line: HeyMoon marks a state with the fill, not a violet bar. */
+[data-theme="heymoon"] [data-slot="sidebar-menu-sub"] {
+  margin-left: 1.375rem;
+  border-left-width: 1.5px;
+  border-color: var(--color-heymoon-track);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-sub-button"] {
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-sub-button"]::before {
+  display: none;
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-sub-button"]:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--color-neutral-white) 70%,
+    transparent
+  );
+  color: var(--foreground);
+}
+[data-theme="heymoon"] [data-slot="sidebar-menu-sub-button"][data-active] {
+  background-color: var(--color-neutral-white);
+  color: var(--foreground);
+  box-shadow: var(--shadow-heymoon-lift);
+}
+
+/* The workspace tile at the top: the brand's wash, its mark on a white
+   mat. */
+[data-theme="heymoon"] [data-slot="sidebar-workspace-switcher"] {
+  @apply bg-heymoon-bubble;
+  border-color: transparent;
+  border-radius: 1rem;
+  padding: 0.625rem;
+}
+[data-theme="heymoon"] [data-slot="sidebar-workspace-switcher"]:hover {
+  filter: brightness(0.98);
+}
+[data-theme="heymoon"]
+  [data-collapsible="icon"]
+  [data-slot="sidebar-workspace-switcher"] {
+  padding: 0.375rem;
+}
+[data-theme="heymoon"]
+  [data-slot="sidebar-workspace-switcher"]
+  > span:first-child {
+  border-radius: 0.5625rem;
+  box-shadow:
+    0 0 0 3px var(--color-neutral-white),
+    var(--shadow-heymoon-card);
+}
+
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, shipped in Chromium 118; browsers without it skip the block. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="heymoon"] [data-slot="prompt-input"] {
+    background-color: var(--color-neutral-white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced transparency (an OS setting): the translucent lines and fills
+   become opaque neutrals that look the same over any surface. */
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: Media Queries Level 5, shipped in Chromium 118; browsers without it skip the block. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --border: var(--color-neutral-200);
+    --table-line: var(--color-neutral-200);
+    --input: var(--color-neutral-300);
+    --accent: var(--color-neutral-100);
+    --sidebar-accent: var(--color-neutral-100);
+    --sidebar-border: var(--color-neutral-200);
+  }
+  .dark {
+    --border: var(--color-neutral-800);
+    --table-line: var(--color-neutral-800);
+    --input: var(--color-neutral-700);
+    --accent: var(--color-neutral-800);
+    --sidebar-accent: var(--color-neutral-800);
+    --sidebar-border: var(--color-neutral-800);
+  }
+}
+
+/* Increased contrast (an OS setting): solid, darker lines, full-strength
+   ink and stronger secondary text instead of the soft hairline look. Last,
+   so it wins over reduced transparency when both are on. */
+@media (prefers-contrast: more) {
+  :root {
+    --foreground: var(--color-ink-strong);
+    --card-foreground: var(--color-ink-strong);
+    --popover-foreground: var(--color-ink-strong);
+    --sidebar-foreground: var(--color-ink-strong);
+    --border: var(--color-neutral-400);
+    --table-line: var(--color-neutral-400);
+    --input: var(--color-neutral-500);
+    --muted-foreground: var(--color-neutral-700);
+  }
+  .dark {
+    --foreground: var(--color-neutral-100);
+    --card-foreground: var(--color-neutral-100);
+    --popover-foreground: var(--color-neutral-100);
+    --sidebar-foreground: var(--color-neutral-100);
+    --border: var(--color-neutral-500);
+    --table-line: var(--color-neutral-500);
+    --input: var(--color-neutral-400);
+    --muted-foreground: var(--color-neutral-300);
+  }
+}
+
+/* The inset content pane's edge in the light theme (sidebar.tsx): a 1px line
+   brightest at the top that fades as it runs down, instead of one flat ring.
+   A masked gradient on a pseudo-element, so it never takes layout or clicks.
+   A rule here, not utilities: the mask composite has no Tailwind form. */
+@media (min-width: 48rem) {
+  [data-variant="inset"] ~ [data-slot="sidebar-inset"]:not(.dark *)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      172deg,
+      var(--inset-edge-top) 0%,
+      var(--inset-edge-low) 28%,
+      var(--inset-edge-low) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* No pointing hand on buttons: like the desktop platforms, the hand means
+     "this is a link". Hover feedback is the control's own tint. */
+  html {
+    @apply font-sans;
+  }
+}
