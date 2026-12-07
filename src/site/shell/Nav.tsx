@@ -8,8 +8,6 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import { siteCopy } from "../copy";
 import { useAudience, useAudienceLink } from "../lib/audience";
 import { chatStore, useCurrentChat, useLoginLink } from "../lib/exits";
-import { inertProp } from "../lib/iso";
-import { toField } from "../lib/scroll";
 import { els, setSignal, useSignal } from "../lib/signals";
 import { Wordmark } from "../ui/Wordmark";
 import { PauseToggle } from "./PauseToggle";
@@ -148,8 +146,6 @@ function useSurfaceWatch(
 
 export function Nav() {
   const { audience } = useAudience();
-  const heroFieldVisible = useSignal("heroFieldVisible");
-  const closeFieldVisible = useSignal("closeFieldVisible");
   const surface = useSignal("surface");
   const home = useAudienceLink(audience, "nav");
   const navRef = useRef<HTMLElement>(null);
@@ -174,10 +170,7 @@ export function Nav() {
     };
   }, []);
 
-  const startShown = !heroFieldVisible && !closeFieldVisible;
-  /* A field is on screen: below md the nav takes the hero arrangement (Wordmark, language, Dashboard);
-     with no field in view it is the Wordmark and Start, which takes the visitor to the field. */
-  const quiet = !startShown;
+  /* One arrangement everywhere: Wordmark, language, Login. Login keeps the filled pill it had at the hero. */
   const night = surface === "night";
   const copy = siteCopy()[audience].nav;
   const login = useLoginLink(audience);
@@ -192,7 +185,7 @@ export function Nav() {
   return (
     <header
       ref={navRef}
-      data-at-hero={quiet ? "true" : "false"}
+      data-at-hero="true"
       data-skin={surface}
       className={`group fixed inset-x-0 top-[var(--nav-top)] z-nav mx-auto flex h-[var(--nav-h)] w-[min(1120px,calc(100%_-_2*var(--gutter)))] items-center rounded-pill pe-2 ps-5 transition-[box-shadow,opacity,visibility] duration-[250ms] data-[yield]:pointer-events-none data-[yield]:invisible data-[yield]:opacity-0 ${entered ? "" : "motion-safe:animate-nav-in"} dawn-fade ${
         night
@@ -217,30 +210,9 @@ export function Nav() {
         <span className="sr-only focus-within:not-sr-only">
           <PauseToggle surface={night ? "night" : "paper"} />
         </span>
-        {/* Start, then Login (Mostafa, 5 Oct: "switch the login and start"). */}
-        <span
-          className={`grid overflow-hidden transition-[grid-template-columns,opacity,transform] duration-200 ease-(--ease-out) max-md:group-data-[at-hero=true]:hidden ${
-            startShown
-              ? "grid-cols-[1fr] opacity-100"
-              : "pointer-events-none grid-cols-[0fr] scale-[.96] opacity-0"
-          }`}
-          {...inertProp(!startShown)}
-          aria-hidden={startShown ? undefined : true}
-        >
-          <button
-            type="button"
-            onClick={() => toField()}
-            className={`h-10 min-w-0 whitespace-nowrap rounded-pill px-[18px] text-small font-semibold transition-colors duration-[250ms] ${
-              night
-                ? "bg-white text-lp-ink hover:bg-white/90"
-                : "bg-lp-ink text-white hover:bg-lp-ink/85"
-            }`}
-          >
-            {copy.start}
-          </button>
-        </span>
+        {/* No Start in the nav, at the hero or scrolled (Mostafa, 7 Dec: "no start button while scrolling"). */}
         <LanguageButton
-          className={`inline-flex h-10 items-center rounded-pill px-2 text-small font-medium transition-colors duration-[250ms] max-md:group-data-[at-hero=false]:hidden ${
+          className={`inline-flex h-10 items-center rounded-pill px-2 text-small font-medium transition-colors duration-[250ms] ${
             night
               ? "text-white/72 hover:text-white"
               : "text-lp-ink/72 hover:text-lp-ink"
@@ -252,10 +224,8 @@ export function Nav() {
           <a
             {...login.link}
             aria-label={store ? `${loginLabel}: ${store}` : undefined}
-            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-pill text-small font-medium transition-colors duration-[250ms] max-md:group-data-[at-hero=false]:hidden ${store ? "ps-2" : ""} ${
-              startShown
-                ? `px-2 ${night ? "text-white/72 hover:text-white" : "text-lp-ink/72 hover:text-lp-ink"}`
-                : `px-4 ${night ? "bg-white/8 text-white/92 hover:bg-white/12" : "bg-lp-ink text-white hover:bg-lp-ink/85"}`
+            className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-pill text-small font-medium transition-colors duration-[250ms] ${store ? "ps-2" : ""} ${
+              `px-4 ${night ? "bg-white/8 text-white/92 hover:bg-white/12" : "bg-lp-ink text-white hover:bg-lp-ink/85"}`
             }`}
           >
             {store ? (
@@ -263,9 +233,7 @@ export function Nav() {
                 <span
                   aria-hidden
                   className={`grid size-6 flex-none place-items-center rounded-full text-[12px] font-semibold uppercase ${
-                    night || !startShown
-                      ? "bg-white/16 text-white"
-                      : "bg-lp-ink/8 text-lp-ink"
+                    "bg-white/16 text-white"
                   }`}
                 >
                   {store[0]}
