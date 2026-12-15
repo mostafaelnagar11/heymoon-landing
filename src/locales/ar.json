@@ -35,6 +35,7 @@
         "dashboard": "تسجيل الدخول",
         "continue": "تابع المحادثة"
       },
+      "field": {"label": "رابط متجرك، اسم حسابك، أو ما تحتاجه", "hints": ["yourstore.com", "@yourhandle", "اسأل HeyMoon أي شيء"], "invalid": "اكتب رابط متجرك، اسم حسابك، أو ما تحتاجه."},
       "creatorsSoon": "HeyMoon لصنّاع المحتوى يفتح قريبًا.",
       "language": "English",
       "privacy": {

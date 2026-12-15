@@ -134,7 +134,7 @@
    governs when taller (the apex stays at 56svh of the section). lvh, not svh: when a phone's toolbar
    collapses at the bottom of the page, the sheet's edge must still not peek in under the nav. */
 .close {
-  --field-h: 76px;
+  --field-h: 140px;
   --apex-pref: 56svh;
   --foot-h: calc(64px + 20vw * 0.8 * 0.586);
   min-height: calc(100lvh - var(--foot-h) + 40px);
@@ -147,7 +147,7 @@
 }
 @media (max-width: 639px) {
   .close {
-    --field-h: 64px;
+    --field-h: 124px;
     --foot-h: calc(64px + 20.8vw * 0.8 * 0.586);
   }
 }

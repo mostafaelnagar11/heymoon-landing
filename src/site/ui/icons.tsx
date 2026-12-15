@@ -19,6 +19,7 @@ const glyph = (name: IconName) => {
 export type IconComponent = ReturnType<typeof glyph>;
 
 export const Globe = glyph("globe");
+export const ArrowUp = glyph("arrow-up");
 export const Check = glyph("check");
 export const Lock = glyph("lock");
 export const Pause = glyph("pause");

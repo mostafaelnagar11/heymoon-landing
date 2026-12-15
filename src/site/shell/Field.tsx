@@ -13,6 +13,7 @@ import { animate } from "motion/react";
 import {
   type ChangeEvent,
   type FormEvent,
+  type KeyboardEvent,
   type MouseEvent,
   useEffect,
   useRef,
@@ -32,7 +33,7 @@ import {
   plainClick,
   useCurrentChat,
 } from "../lib/exits";
-import { usableHandle, usableUrl } from "../lib/field";
+import { type Entry, readEntry } from "../lib/field";
 import { inertProp } from "../lib/iso";
 import { useUncovered } from "../lib/lift";
 import { usePlayback } from "../lib/playback";
@@ -41,7 +42,7 @@ import { scrollToY } from "../lib/scroll";
 import { els, getSignal, setSignal, useSignal } from "../lib/signals";
 import { trackStartClick } from "../lib/tracking";
 import { EASE, TYPE } from "../tokens";
-import { At, Globe } from "../ui/icons";
+import { ArrowUp, At, Brain, Globe } from "../ui/icons";
 import { Moon } from "../ui/Moon";
 import s from "./Field.module.css";
 
@@ -51,23 +52,33 @@ const isTouch = () =>
   Boolean(window.matchMedia?.("(pointer: coarse)").matches);
 /** Long enough for the keyboard to finish closing (iOS animates it for about 250 ms). */
 const KEYBOARD_CLOSE_MS = 300;
+/** How long each example stays in the empty box before the next one is typed. */
+const HINT_HOLD_MS = 2200;
+/** Which of the three icons an entry (or the example on show) lights. */
+type Mark = "store" | "handle" | "words";
+const MARKS: Mark[] = ["store", "handle", "words"];
+const markOf = (e: Entry): Mark =>
+  e.kind === "store" ? "store" : e.kind === "words" ? "words" : "handle";
 
 export function Field({ id, placement, tone = "night" }: FieldProps) {
   const { audience } = useAudience();
   const { focus, startDawn, resetDawn } = useWorld();
   const copy = siteCopy()[audience].field;
 
-  const [drafts, setDrafts] = useState<Record<Audience, string>>({
-    brands: "",
-    creators: "",
-  });
-  const value = drafts[audience];
+  /* One box, one draft: what is typed stays when the visitor switches between brands and creators. */
+  const [value, setValue] = useState("");
+  const entry = readEntry(value);
+  const shared = siteCopy().shared.field;
+  /* The example on show while the box is empty: the page's own first (a store for brands, a handle for creators). */
+  const firstHint = audience === "brands" ? 0 : 1;
+  const [hintMark, setHintMark] = useState<Mark>(MARKS[firstHint]);
+  const mark = entry ? markOf(entry) : hintMark;
   /* The error belongs to the draft it was raised on: the other audience never shows its ring or its
      message, and a switch clears it (below), so switching back does not bring it back. */
   const [invalidFor, setInvalidFor] = useState<Audience | null>(null);
   const invalid = invalidFor === audience;
   const [going, setGoing] = useState(false);
-  /* A valid creator handle, answered with "coming soon" in the message line. Cleared on the next edit. */
+  /* A handle, or somebody saying it is a creator, answered with "coming soon". Cleared on the next edit. */
   const [soon, setSoon] = useState(false);
   /* Signed in, and another store was typed: the store, while the brand picks. Cleared on the next edit. */
   const [ask, setAsk] = useState<string | null>(null);
@@ -77,7 +88,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
   const navigate = useNavigate();
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
   const errorTimer = useRef<number | undefined>(undefined);
   /* A touch screen scrolls the page to keep the hero field above the keyboard and leaves it there when
@@ -86,7 +97,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
   const focusY = useRef<number | null>(null);
   const blurTimer = useRef<number | undefined>(undefined);
   /* The server renders the full placeholder in the hint; after that the typing writes textContent. */
-  const [ssrHint] = useState<string>(copy.placeholder);
+  const [ssrHint] = useState<string>(shared.hints[firstHint]);
 
   const inputId = `${id}-${audience === "brands" ? "store" : "handle"}`;
   const errorId = `${id}-error`;
@@ -144,29 +155,47 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
     setSignal(key, inView.current && (placement !== "hero" || uncovered));
   }, [key, placement, uncovered]);
 
-  /* The typed hint. At mount it retypes only if hydration landed before TYPE.retypeBeforeMs (the
-     field is still under 40% opacity in its fade-in); otherwise it holds the server text. On an
-     audience change it deletes at 35 ms per char, then types the new placeholder at 85 ms per char.
-     Under reduced motion it never types. */
+  /* The typed examples: a store link, a handle, then plain words, in a loop, so the empty box says what
+     it takes without a rule written anywhere. Each is typed at 85 ms per char, held, deleted at 35 ms per
+     char. The loop stops under the global pause, off screen and under reduced motion, where the example
+     on show is completed and held. An audience change deletes and types that audience's own example. */
   const shownHint = useRef<string>(ssrHint);
-  const hintAudience = useRef<Audience | null>(null);
+  const hintIdx = useRef(firstHint);
+  const hintAudience = useRef<Audience>(audience);
   useEffect(() => {
     const el = hintRef.current;
     if (!el) return;
-    const target = siteCopy()[audience].field.placeholder;
-    const remount =
-      hintAudience.current === null || hintAudience.current === audience;
+    const hints = siteCopy().shared.field.hints;
+    const switched = hintAudience.current !== audience;
     hintAudience.current = audience;
-    const reduced = getReducedMotion();
     let timer: number | undefined;
     const write = (t: string) => {
       shownHint.current = t;
       el.textContent = t;
     };
+    const show = (i: number) => {
+      hintIdx.current = i;
+      setHintMark(MARKS[i]);
+    };
+    const still = getReducedMotion() || paused || !onScreen;
+    if (still) {
+      if (switched) show(firstHint);
+      write(hints[hintIdx.current]);
+      return;
+    }
+    /* What is typed after the delete: the next example, or this audience's own after a switch. */
+    const next = { current: (hintIdx.current + 1) % hints.length };
+    function advance() {
+      next.current = (hintIdx.current + 1) % hints.length;
+      del();
+    }
     const typeIn = (n: number) => {
+      const target = hints[hintIdx.current];
       write(target.slice(0, n));
-      if (n < target.length)
-        timer = window.setTimeout(() => typeIn(n + 1), TYPE.typeMs);
+      timer = window.setTimeout(
+        n < target.length ? () => typeIn(n + 1) : advance,
+        n < target.length ? TYPE.typeMs : HINT_HOLD_MS,
+      );
     };
     const del = () => {
       const cur = shownHint.current;
@@ -175,21 +204,17 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
         return;
       }
       write(cur.slice(0, -1));
+      if (cur.length === 1) show(next.current);
       timer = window.setTimeout(del, TYPE.deleteMs);
     };
-    if (remount) {
-      if (
-        !reduced &&
-        performance.now() < TYPE.retypeBeforeMs &&
-        !inputRef.current?.value
-      ) {
-        write("");
-        timer = window.setTimeout(() => typeIn(1), TYPE.typeMs);
-      } else write(target);
-    } else if (reduced) write(target);
-    else del();
+    if (switched) {
+      next.current = firstHint;
+      del();
+    } else if (shownHint.current !== hints[hintIdx.current])
+      typeIn(shownHint.current.length + 1);
+    else timer = window.setTimeout(advance, HINT_HOLD_MS);
     return () => window.clearTimeout(timer);
-  }, [audience]);
+  }, [audience, firstHint, paused, onScreen]);
 
   /* Back/forward cache: the page comes back mid-dawn. */
   useEffect(() => {
@@ -222,12 +247,19 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
     setFresh(false);
   }, [audience]);
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const onChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const v = e.target.value;
-    setDrafts((d) => ({ ...d, [audience]: v }));
+    setValue(v);
     if (invalid) clearError();
     setSoon(false);
     setAsk(null);
+  };
+
+  /* A composer, not a form field: Enter sends, Shift+Enter breaks the line. */
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    e.currentTarget.form?.requestSubmit();
   };
 
   const onFocus = () => {
@@ -275,12 +307,9 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
     e.preventDefault();
     if (going) return;
     const raw = inputRef.current?.value ?? value;
-    /* Brands may type a link, only the brand's name, or a question (brand flows, P0): a link is read, anything else
-       goes to the conversation as the first message. */
-    const url = audience === "brands" ? usableUrl(raw) : null;
-    const ok =
-      audience === "brands" ? (url ?? (raw.trim() || null)) : usableHandle(raw);
-    if (!ok) {
+    /* Anything typed is taken; only an empty box is refused. What was typed says who takes it (lib/field.ts). */
+    const read = readEntry(raw);
+    if (!read) {
       if (audience === "brands") void reportEvent("store_field_invalid");
       setInvalidFor(audience);
       inputRef.current?.focus();
@@ -292,12 +321,17 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
       return;
     }
     clearError();
-    // A store link pasted and Start pressed: GTM's `start_clicked`. Words without a link do not count.
-    if (url) trackStartClick(url, placement);
-    if (audience === "creators") {
+    /* A creator: MoonSearch AI's conversation. There is no creator product behind the landing yet, so
+       this is where it hands over once there is; until then, the "opens soon" line. */
+    if (read.kind === "handle" || read.kind === "creator") {
       setSoon(true);
       return;
     }
+    /* A brand: a link is read, words go to the conversation as the first message. */
+    const url = read.kind === "store" ? read.url : null;
+    const ok = read.kind === "store" ? read.url : read.text;
+    // A store link pasted and Start pressed: GTM's `start_clicked`. Words without a link do not count.
+    if (url) trackStartClick(url, placement);
     const exit = fresh ? { kind: "new" as const } : fieldExit(chat, raw);
     if (exit.kind === "ask") {
       setAsk(exit.store);
@@ -348,7 +382,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
   const freshLine =
     audience === "brands" && chat !== null && fresh && !asking && !invalid;
   const night = tone !== "paper";
-  const errorLine = invalid || (soon && audience === "creators");
+  const errorLine = invalid || soon;
   const message = errorLine || asking || signedInLine || freshLine;
   const primaryButton = `inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-pill px-3 font-semibold transition-colors ${night ? "bg-white/12 text-white hover:bg-white/18" : "bg-lp-ink/6 text-lp-ink hover:bg-lp-ink/10"}`;
   const secondaryButton = `inline-flex h-7 items-center whitespace-nowrap rounded-pill px-2 font-medium transition-colors ${night ? "text-white/70 hover:text-white" : "text-lp-ink/55 hover:text-lp-ink"}`;
@@ -368,7 +402,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
       <form
         noValidate
         onSubmit={onSubmit}
-        className={`${s.form} relative h-16 rounded-field bg-white shadow-field sm:h-[76px]`}
+        className={`${s.form} relative h-[124px] rounded-field bg-white shadow-field sm:h-[140px]`}
         /* On white the night shadow (a white ring and a heavy black drop) reads as a smudge, so paper gets a hairline
            and a soft drop. Inline: the first-paint CSS budget has no room for another shadow utility. */
         style={
@@ -388,28 +422,34 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
         >
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 start-5 grid place-items-center text-lp-ink/30"
+            /* Bottom left of the composer, level with Start: what HeyMoon takes the text for. */
+            className="pointer-events-none absolute bottom-2.5 left-2.5 grid size-11 place-items-center text-lp-ink/45 sm:size-12"
           >
             <Globe
               size={19}
               className={`${s.icon} col-start-1 row-start-1`}
-              data-on={audience === "brands" ? "true" : "false"}
+              data-on={mark === "store" ? "true" : "false"}
             />
             <At
               size={19}
               className={`${s.icon} col-start-1 row-start-1`}
-              data-on={audience === "creators" ? "true" : "false"}
+              data-on={mark === "handle" ? "true" : "false"}
+            />
+            <Brain
+              size={19}
+              className={`${s.icon} col-start-1 row-start-1`}
+              data-on={mark === "words" ? "true" : "false"}
             />
           </span>
           <label htmlFor={inputId} className="sr-only">
-            {copy.label}
+            {shared.label}
           </label>
           {/* The input and the hint are dir="ltr" (a URL or a handle). The landing is laid out ltr in both
             languages (landing-root is dir="ltr"), so the icon is always on the left and the Start button on
             the right: the insets are physical and fixed, 52px on the icon side and 108px on the button side.
             No rtl: variants here: the document turns rtl for Arabic while the dawn hands over to the chat,
             and an rtl: inset then put the store under the Start button on a phone. */}
-          <input
+          <textarea
             ref={inputRef}
             id={inputId}
             name={copy.param}
@@ -421,19 +461,22 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
             placeholder=" "
             aria-invalid={invalid}
             aria-describedby={errorId}
-            dir="ltr"
-            inputMode={copy.inputMode}
+            /* A link or a handle reads left to right; words take the direction of their own language. */
+            dir={entry?.kind === "words" || entry?.kind === "creator" ? "auto" : "ltr"}
+            inputMode="text"
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="go"
-            className={`${s.input} h-full w-full rounded-field bg-transparent pl-[52px] pr-[108px] text-[17px] tracking-[-0.01em] text-lp-ink outline-none sm:text-[18px]`}
+            rows={2}
+            onKeyDown={onKeyDown}
+            className={`${s.input} absolute inset-x-0 top-0 h-[66px] w-full resize-none rounded-field bg-transparent px-5 pt-4 text-[17px] leading-[25px] tracking-[-0.01em] text-lp-ink outline-none sm:h-[78px] sm:px-6 sm:pt-5 sm:text-[18px]`}
           />
           <p
             aria-hidden
             data-hint
-            className={`${s.hint} pointer-events-none absolute inset-y-0 left-0 flex items-center pl-[52px] text-[17px] tracking-[-0.01em] text-lp-ink/60 sm:text-[18px]`}
+            className={`${s.hint} pointer-events-none absolute left-0 top-0 flex h-[25px] items-center pl-5 mt-4 text-[17px] tracking-[-0.01em] text-lp-ink/60 sm:mt-5 sm:pl-6 sm:text-[18px]`}
             dir="ltr"
           >
             <span ref={hintRef}>{ssrHint}</span>
@@ -444,15 +487,16 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
           <button
             type="submit"
             /* An even 10px all round (Mostafa, 5 Oct): 44px in the 64px phone field, 56px in the 76px one, end-2.5. */
-            className="absolute end-2.5 top-1/2 inline-flex h-11 -translate-y-1/2 items-center gap-2 rounded-control bg-lp-ink px-5 text-small font-semibold text-white transition-colors hover:bg-lp-ink/85 sm:h-14"
+            /* The composer's send: an up arrow in a square, named for screen readers by the old Start label. */
+            aria-label={going ? copy.going : copy.cta}
+            /* Inactive until something is typed (Mostafa, 15 Dec): a pale square that cannot be pressed. */
+            disabled={!entry && !going}
+            className="absolute bottom-2.5 end-2.5 grid size-11 place-items-center rounded-control bg-lp-ink text-white transition-colors hover:bg-lp-ink/85 disabled:cursor-not-allowed disabled:bg-lp-ink/12 disabled:text-lp-ink/35 sm:size-12"
           >
             {going ? (
-              <>
-                <Moon working size={15} className="text-white" />
-                {copy.going}
-              </>
+              <Moon working size={17} className="text-white" />
             ) : (
-              copy.cta
+              <ArrowUp size={20} weight="bold" />
             )}
           </button>
         </div>
@@ -519,10 +563,10 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
                 aria-hidden
                 className="size-1.5 flex-none rounded-full bg-danger"
               />
-              {copy.invalid}
+              {shared.invalid}
             </>
           )}
-          {soon && !invalid && audience === "creators" && (
+          {soon && !invalid && (
             <>
               <span
                 aria-hidden

@@ -35,6 +35,7 @@
         "dashboard": "Login",
         "continue": "Continue chat"
       },
+      "field": {"label": "Your store link, your handle, or what you need", "hints": ["yourstore.com", "@yourhandle", "Ask HeyMoon anything"], "invalid": "Type your store link, your handle, or what you need."},
       "creatorsSoon": "HeyMoon for creators opens soon.",
       "language": "العربية",
       "privacy": {

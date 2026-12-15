@@ -1,7 +1,7 @@
 /* WP1 owns this file. WP0 ships §5.1.1's layout verbatim so the stub hero puts the real Field on the
    real Horizon (the apex is the field row's centre). */
 .hero {
-  --field-h: 76px;
+  --field-h: 140px;
   --apex-pref: clamp(440px, 63.3svh, 640px);
   position: sticky;
   top: var(--hero-stick, 0px);
@@ -19,7 +19,7 @@
 }
 @media (max-width: 639px) {
   .hero {
-    --field-h: 64px;
+    --field-h: 124px;
     --apex-pref: clamp(400px, 52svh, 480px);
   }
 }

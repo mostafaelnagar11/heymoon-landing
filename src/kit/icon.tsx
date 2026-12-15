@@ -1,14 +1,14 @@
 /* The design system's Icon (tool-web-core ui/icon), cut to the glyphs the landing
    uses, straight from Phosphor (the registry's own source). */
 import {
-  ChartLineUpIcon, CheckIcon, FacebookLogoIcon, GlobeIcon, HandshakeIcon, InstagramLogoIcon,
+  ArrowUpIcon, ChartLineUpIcon, CheckIcon, FacebookLogoIcon, GlobeIcon, HandshakeIcon, InstagramLogoIcon,
   LockIcon, MegaphoneIcon, PauseIcon, PencilIcon, PlayIcon, ShieldCheckIcon, SnapchatLogoIcon,
   SparkleIcon, StorefrontIcon, TargetIcon, TiktokLogoIcon, UsersThreeIcon, XIcon, XLogoIcon,
 } from "@phosphor-icons/react/ssr";
 import type { ComponentPropsWithoutRef, RefAttributes } from "react";
 
 const icons = {
-  "chart-line-up": ChartLineUpIcon, check: CheckIcon, "facebook-logo": FacebookLogoIcon, globe: GlobeIcon,
+  "arrow-up": ArrowUpIcon, "chart-line-up": ChartLineUpIcon, check: CheckIcon, "facebook-logo": FacebookLogoIcon, globe: GlobeIcon,
   handshake: HandshakeIcon, "instagram-logo": InstagramLogoIcon, lock: LockIcon, megaphone: MegaphoneIcon,
   pause: PauseIcon, pencil: PencilIcon, play: PlayIcon, "shield-check": ShieldCheckIcon,
   "snapchat-logo": SnapchatLogoIcon, sparkle: SparkleIcon, storefront: StorefrontIcon, target: TargetIcon,

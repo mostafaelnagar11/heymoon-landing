@@ -50,3 +50,39 @@ export const usableHandle = (raw: string): string | null => {
   const key = handleKey(raw);
   return HANDLE.test(key) && !BARE_SITE.test(key) ? displayHandle(raw) : null;
 };
+
+/* ONE box for everybody (Mansour, 14 Dec 2026): the visitor writes whatever, and what it wrote says who
+   takes it. A store link or plain words go to MoonShot AI (the brand conversation). A handle, a profile
+   link, or somebody saying it is a creator goes to MoonSearch AI. Nothing typed is ever refused; only an
+   empty box is. */
+export type Entry =
+  | { kind: "store"; url: string }
+  | { kind: "handle"; handle: string }
+  | { kind: "creator"; text: string }
+  | { kind: "words"; text: string };
+
+const DOMAIN = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+const SOCIAL = /(^|\.)(instagram|tiktok|snapchat|youtube)\.com$/;
+/* First person only: a brand also says "creators" ("I need creators for my store"), and that is MoonShot's. */
+const SAYS_CREATOR =
+  /\b(i'?m|i am|im|as)\s+(an?\s+)?(content\s+|ugc\s+)?(creator|influencer|tiktoker|youtuber|blogger|vlogger)\b|\bjoin\s+as\s+(an?\s+)?(content\s+)?(creator|influencer)\b|(أنا|انا)\s+(صانع|صانعة|مؤثر|مؤثرة|انفلونسر|إنفلونسر|بلوقر|بلوجر)/i;
+
+export function readEntry(raw: string): Entry | null {
+  const text = raw.trim();
+  if (!text) return null;
+  if (!/\s/.test(text)) {
+    if (text.startsWith("@")) {
+      const handle = usableHandle(text);
+      if (handle) return { kind: "handle", handle };
+    }
+    if (DOMAIN.test(text)) {
+      const url = normaliseUrl(text);
+      if (!SOCIAL.test(url)) return { kind: "store", url };
+      const handle = usableHandle(text);
+      return handle ? { kind: "handle", handle } : { kind: "words", text };
+    }
+  }
+  return SAYS_CREATOR.test(text)
+    ? { kind: "creator", text }
+    : { kind: "words", text };
+}

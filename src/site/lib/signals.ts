@@ -84,8 +84,8 @@ export function setSignal<K extends Key>(k: K, v: SignalState[K]): void {
 export const els: {
   heroField: HTMLElement | null;
   closeField: HTMLElement | null;
-  heroInput: HTMLInputElement | null;
-  closeInput: HTMLInputElement | null;
+  heroInput: HTMLTextAreaElement | null;
+  closeInput: HTMLTextAreaElement | null;
 } = {
   heroField: null,
   closeField: null,
