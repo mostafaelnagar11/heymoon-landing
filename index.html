@@ -70,6 +70,9 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
 .chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chip{height:34px;padding:0 13px;border-radius:100px;border:1px solid rgba(18,21,27,.12);background:rgba(255,255,255,.6);font-size:13px;font-weight:500;color:rgba(18,21,27,.78);direction:ltr}
 .chip:hover{background:#fff;border-color:rgba(18,21,27,.24)}
+.terms{margin:18px 0 0;padding:0 16px;font-size:13px;color:rgba(18,21,27,.6);text-align:center}
+.terms a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.terms a:hover{color:var(--ink)}
 .try{margin:20px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,21,27,.45);text-align:center}
 [dir=rtl] .try{letter-spacing:0;font-size:13px}
 
@@ -122,6 +125,7 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
 
   <p class="try" data-t="try"></p>
   <ul class="chips" id="chips"></ul>
+  <p class="terms"><span data-t="termsLead"></span> <a href="https://moontech.co/termsconditions" target="_blank" rel="noopener noreferrer" data-t="terms"></a>.</p>
 
   <section class="next" id="next" hidden aria-live="polite">
     <div class="next-h">
@@ -145,7 +149,7 @@ const T = {
     invalid:"Type your store link, your handle, or what you need.",
     rStore:s=>`MoonShot AI will read ${s}`, rHandle:h=>`MoonSearch AI will look up ${h}`,
     rCreator:"MoonSearch AI will take it from here", rWords:"MoonShot AI will take it from here",
-    try:"Try one",
+    try:"Try one", termsLead:"By continuing, you agree to the", terms:"Terms and Conditions",
     chips:["I need creators for my store","I am a creator and I want to join","How does it work?","How much does it cost?"],
     brand:"Brand", creator:"Creator",
     aStore:s=>`Reading ${s} now: your products, your prices and who buys from you. Your campaign plan is next.`,
@@ -162,7 +166,7 @@ const T = {
     invalid:"اكتب رابط متجرك، اسم حسابك، أو ما تحتاجه.",
     rStore:s=>`MoonShot AI سيقرأ ${s}`, rHandle:h=>`MoonSearch AI سيبحث عن ${h}`,
     rCreator:"MoonSearch AI سيكمل معك من هنا", rWords:"MoonShot AI سيكمل معك من هنا",
-    try:"جرّب مثالًا",
+    try:"جرّب مثالًا", termsLead:"بالمتابعة، فإنك توافق على", terms:"الشروط والأحكام",
     chips:["أحتاج صنّاع محتوى لمتجري","أنا صانعة محتوى وأبغى أنضم","كيف يعمل؟","كم التكلفة؟"],
     brand:"علامة تجارية", creator:"صانع محتوى",
     aStore:s=>`أقرأ ${s} الآن: منتجاتك، أسعارك، ومن يشتري منك. خطة حملتك هي الخطوة التالية.`,
