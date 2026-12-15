@@ -69,12 +69,13 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
   .send{right:10px}
 }
 .under{min-height:22px;margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:rgba(18,21,27,.72);text-align:center}
+.under:empty{display:none}
 .under i{width:6px;height:6px;border-radius:50%;background:var(--brand-400);flex:none}
 .under[data-kind=error] i{background:var(--danger)}
-.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chip{height:34px;padding:0 13px;border-radius:100px;border:1px solid rgba(18,21,27,.12);background:rgba(255,255,255,.6);font-size:13px;font-weight:500;color:rgba(18,21,27,.78);direction:ltr}
 .chip:hover{background:#fff;border-color:rgba(18,21,27,.24)}
-.try{margin:26px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,21,27,.45);text-align:center}
+.try{margin:20px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,21,27,.45);text-align:center}
 [dir=rtl] .try{letter-spacing:0;font-size:13px}
 
 /* what happens next */
