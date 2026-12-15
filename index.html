@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeyMoon One Text Box</title>
+<meta name="claude:search" content="Interactive prototype of the HeyMoon landing page hero with one text box for brands and creators. Type a store link, a social handle or any sentence and the box says which agent takes it, MoonShot AI or MoonSearch AI, then shows a sample first reply. Light page with a large headline, a tall composer box with an arrow send button, and an English and Arabic switch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#12151b; --paper:#f4f4f5; --sheet:#faf9f5; --brand:#7c5ce0; --brand-400:#9b7bf0; --glow:#a65fed; --pink:#f0559d;
+  --danger:#d70015; --good:#25a333;
+  --sans:"Geist","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{margin:14px auto 0;width:100%;max-width:1180px}
+.nav-in{height:54px;border-radius:100px;background:var(--sheet);box-shadow:0 1px 0 rgba(18,21,27,.04),0 10px 30px -18px rgba(18,21,27,.25);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px}
+.logo{font-family:"Sora",var(--sans);font-weight:600;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;direction:ltr}
+.logo b{font-weight:600;color:var(--brand)}
+.dots{display:grid;grid-template-columns:repeat(4,3px);gap:2px}
+.dots i{width:3px;height:3px;border-radius:50%;background:var(--ink)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.lang{height:36px;padding:0 12px;border-radius:100px;font-size:14px;font-weight:500;color:rgba(18,21,27,.75)}
+.lang:hover{background:rgba(18,21,27,.06)}
+.login{height:38px;padding:0 18px;border-radius:100px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center}
+.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,21,27,.5);border:1px solid rgba(18,21,27,.14);border-radius:100px;padding:5px 10px}
+[dir=rtl] .tag{letter-spacing:0}
+@media (max-width:560px){.tag{display:none}}
+
+/* hero */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:clamp(56px,13vh,150px);padding-bottom:80px}
+h1{margin:0;text-align:center;font-weight:500;font-size:clamp(36px,5.6vw,68px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+[dir=rtl] h1{letter-spacing:0;line-height:1.25;font-weight:600}
+h1 span{display:block}
+.grad{background:linear-gradient(90deg,var(--brand-400),var(--glow) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+
+/* the box */
+.field{position:relative;margin-top:clamp(28px,5vh,48px);width:100%;max-width:580px}
+.box{position:relative;height:140px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(18,21,27,.1),0 18px 44px -22px rgba(18,21,27,.32);transition:box-shadow .2s var(--ease)}
+.box:focus-within{box-shadow:0 0 0 1px rgba(18,21,27,.22),0 22px 50px -22px rgba(18,21,27,.4)}
+.field[data-invalid=true] .box{box-shadow:0 0 0 2px var(--danger),0 18px 44px -22px rgba(18,21,27,.32)}
+textarea{position:absolute;inset:0 0 auto 0;height:78px;width:100%;resize:none;border:0;outline:0;background:transparent;border-radius:24px;padding:20px 24px 0;font:inherit;font-size:18px;line-height:25px;letter-spacing:-.01em;color:var(--ink)}
+.hint{position:absolute;left:24px;top:20px;height:25px;display:flex;align-items:center;font-size:18px;letter-spacing:-.01em;color:rgba(18,21,27,.6);pointer-events:none;margin:0;direction:ltr}
+textarea:not(:placeholder-shown)+.hint{visibility:hidden}
+.caret{display:inline-block;width:1px;height:22px;background:rgba(18,21,27,.45);margin-inline-start:1px;animation:blink 1.1s steps(1) infinite}
+.box:focus-within .caret{visibility:hidden}
+@keyframes blink{50%{opacity:0}}
+.mark{position:absolute;left:10px;bottom:10px;width:48px;height:48px;display:grid;place-items:center;color:rgba(18,21,27,.45);pointer-events:none}
+.mark>*{grid-area:1/1;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.mark>[data-on=false]{opacity:0;transform:translateY(4px)}
+.mark .at{font-size:19px;font-weight:500;line-height:1}
+.send{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .15s}
+.send:hover{background:rgba(18,21,27,.85)}
+.send:disabled{background:rgba(18,21,27,.12);color:rgba(18,21,27,.35);cursor:not-allowed}
+.send:focus-visible,.lang:focus-visible,.chip:focus-visible,.again:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:639px){
+  .box{height:124px}
+  textarea{height:66px;padding:16px 20px 0;font-size:17px}
+  .hint{left:20px;top:16px;font-size:17px}
+  .mark,.send{width:44px;height:44px}
+}
+.under{min-height:22px;margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:rgba(18,21,27,.72);text-align:center}
+.under i{width:6px;height:6px;border-radius:50%;background:var(--brand-400);flex:none}
+.under[data-kind=error] i{background:var(--danger)}
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{height:34px;padding:0 13px;border-radius:100px;border:1px solid rgba(18,21,27,.12);background:rgba(255,255,255,.6);font-size:13px;font-weight:500;color:rgba(18,21,27,.78);direction:ltr}
+.chip:hover{background:#fff;border-color:rgba(18,21,27,.24)}
+.try{margin:26px 0 0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,21,27,.45);text-align:center}
+[dir=rtl] .try{letter-spacing:0;font-size:13px}
+
+/* what happens next */
+.next{width:100%;max-width:580px;margin-top:22px;border-radius:20px;background:var(--sheet);box-shadow:0 0 0 1px rgba(18,21,27,.08);padding:18px 20px 20px;animation:rise .45s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.next-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.agent{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;direction:ltr}
+.agent em{font-style:normal;width:30px;height:30px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.who{font-size:12px;font-weight:600;color:var(--brand);background:rgba(124,92,224,.1);padding:4px 10px;border-radius:100px}
+.you{margin:16px 0 0;margin-inline-start:auto;max-width:85%;width:fit-content;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.reply{margin:10px 0 0;max-width:90%;width:fit-content;background:#fff;box-shadow:0 0 0 1px rgba(18,21,27,.08);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;line-height:1.45}
+.note{margin:14px 0 0;font-size:12px;color:rgba(18,21,27,.5)}
+.again{margin-top:12px;height:34px;padding:0 14px;border-radius:100px;background:rgba(18,21,27,.06);font-size:13px;font-weight:600}
+.again:hover{background:rgba(18,21,27,.1)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.caret,.next{animation:none}.mark>*{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav wrap">
+  <div class="nav-in">
+    <div class="logo"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>HeyMoon<b>.AI</b></span></div>
+    <div class="nav-r">
+      <span class="tag" data-t="tag"></span>
+      <button class="lang" id="lang" type="button"></button>
+      <span class="login" data-t="login"></span>
+    </div>
+  </div>
+</header>
+
+<main class="hero wrap">
+  <h1><span data-t="h1a"></span><span data-t="h1b"></span><span class="grad" data-t="h1c"></span></h1>
+
+  <div class="field" id="field" data-invalid="false">
+    <form class="box" id="form" novalidate>
+      <label for="box" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" data-t="label"></label>
+      <textarea id="box" rows="2" placeholder=" " autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" dir="ltr"></textarea>
+      <p class="hint" aria-hidden="true"><span id="hint"></span><span class="caret"></span></p>
+      <span class="mark" aria-hidden="true">
+        <svg data-m="store" width="19" height="19" viewBox="0 0 256 256" fill="currentColor"><path d="M128 24a104 104 0 1 0 104 104A104.1 104.1 0 0 0 128 24Zm88 104a87.6 87.6 0 0 1-3.3 24h-38.5a157.4 157.4 0 0 0 0-48h38.5a87.6 87.6 0 0 1 3.3 24Zm-114 40h52a115.1 115.1 0 0 1-26 45 115.3 115.3 0 0 1-26-45Zm-3.9-16a140.8 140.8 0 0 1 0-48h59.8a140.8 140.8 0 0 1 0 48ZM40 128a87.6 87.6 0 0 1 3.3-24h38.5a157.4 157.4 0 0 0 0 48H43.3a87.6 87.6 0 0 1-3.3-24Zm114-40h-52a115.1 115.1 0 0 1 26-45 115.3 115.3 0 0 1 26 45Zm52.3 0h-35.6a135.3 135.3 0 0 0-22.3-45.6A88.3 88.3 0 0 1 206.300 88ZM107.600 42.400A135.300 135.300 0 0 0 85.300 88H49.700a88.300 88.300 0 0 1 57.900-45.600ZM49.700 168h35.600a135.300 135.300 0 0 0 22.300 45.600A88.300 88.300 0 0 1 49.700 168Zm98.700 45.600a135.300 135.300 0 0 0 22.300-45.600h35.600a88.300 88.300 0 0 1-57.900 45.600Z"/></svg>
+        <span class="at" data-m="handle" data-on="false">@</span>
+        <svg data-m="words" data-on="false" width="19" height="19" viewBox="0 0 256 256" fill="currentColor"><path d="M197.600 144.700 146 125.700l-19-51.700a15.900 15.900 0 0 0-29.900 0l-19 51.700-51.700 19a15.900 15.900 0 0 0 0 29.900l51.600 19 19 51.700a15.900 15.900 0 0 0 29.900 0l19-51.700 51.700-19a15.900 15.900 0 0 0 0-29.900Zm-57.200 34a15.900 15.900 0 0 0-9.400 9.400l-19 51.600-19-51.600a15.900 15.900 0 0 0-9.400-9.400l-51.600-19 51.600-19a15.900 15.900 0 0 0 9.400-9.400l19-51.600 19 51.600a15.900 15.900 0 0 0 9.400 9.400l51.600 19ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8Zm104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8Z"/></svg>
+      </span>
+      <button class="send" type="submit" id="send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>
+      </button>
+    </form>
+    <p class="under" id="under" role="status"></p>
+  </div>
+
+  <p class="try" data-t="try"></p>
+  <ul class="chips" id="chips"></ul>
+
+  <section class="next" id="next" hidden aria-live="polite">
+    <div class="next-h">
+      <span class="agent"><em aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><circle cx="3" cy="3" r="1.300"/><circle cx="8" cy="3" r="1.300"/><circle cx="13" cy="3" r="1.300"/><circle cx="3" cy="8" r="1.300"/><circle cx="8" cy="8" r="1.300"/><circle cx="13" cy="8" r="1.300"/><circle cx="3" cy="13" r="1.300"/><circle cx="8" cy="13" r="1.300"/><circle cx="13" cy="13" r="1.300"/></svg></em><span id="agent"></span></span>
+      <span class="who" id="who"></span>
+    </div>
+    <p class="you" id="you" dir="auto"></p>
+    <p class="reply" id="reply"></p>
+    <p class="note" data-t="note"></p>
+    <button class="again" id="again" type="button" data-t="again"></button>
+  </section>
+</main>
+
+<script>
+const T = {
+  en: {
+    dir:"ltr", lang:"العربية", login:"Login", tag:"Prototype",
+    h1a:"A campaign in", h1b:"fifteen seconds.", h1c:"Sales, guaranteed.",
+    label:"Your store link, your handle, or what you need", send:"Start",
+    hints:["yourstore.com","@yourhandle","Ask HeyMoon anything"],
+    invalid:"Type your store link, your handle, or what you need.",
+    rStore:s=>`MoonShot AI will read ${s}`, rHandle:h=>`MoonSearch AI will look up ${h}`,
+    rCreator:"MoonSearch AI will take it from here", rWords:"MoonShot AI will take it from here",
+    try:"Try one",
+    chips:["nayomi.com","@sarah.style","I am a creator and I want to join","I need creators for my abaya store","How much does it cost?"],
+    brand:"Brand", creator:"Creator",
+    aStore:s=>`Reading ${s} now: your products, your prices and who buys from you. Your campaign plan is next.`,
+    aHandle:h=>`Checking ${h}: your audience, your recent posts and what they sell. Then I'll show you the campaigns that fit.`,
+    aCreator:"Welcome. What is your Instagram or TikTok handle? I'll check your profile and show you the campaigns that fit.",
+    aWords:"Happy to help. What is your store link? I'll read what you sell and answer from there.",
+    note:"Sample replies, to show where each entry goes. The real agents answer in the chat.", again:"Try another",
+  },
+  ar: {
+    dir:"rtl", lang:"English", login:"تسجيل الدخول", tag:"نموذج أولي",
+    h1a:"حملة في", h1b:"خمس عشرة ثانية.", h1c:"مبيعات مضمونة.",
+    label:"رابط متجرك، اسم حسابك، أو ما تحتاجه", send:"ابدأ",
+    hints:["yourstore.com","@yourhandle","اسأل HeyMoon أي شيء"],
+    invalid:"اكتب رابط متجرك، اسم حسابك، أو ما تحتاجه.",
+    rStore:s=>`MoonShot AI سيقرأ ${s}`, rHandle:h=>`MoonSearch AI سيبحث عن ${h}`,
+    rCreator:"MoonSearch AI سيكمل معك من هنا", rWords:"MoonShot AI سيكمل معك من هنا",
+    try:"جرّب مثالًا",
+    chips:["nayomi.com","@sarah.style","أنا صانعة محتوى وأبغى أنضم","أحتاج صنّاع محتوى لمتجر عبايات","كم التكلفة؟"],
+    brand:"علامة تجارية", creator:"صانع محتوى",
+    aStore:s=>`أقرأ ${s} الآن: منتجاتك، أسعارك، ومن يشتري منك. خطة حملتك هي الخطوة التالية.`,
+    aHandle:h=>`أراجع ${h}: جمهورك، منشوراتك الأخيرة، وما تبيعه. بعدها أعرض عليك الحملات المناسبة لك.`,
+    aCreator:"أهلًا بك. ما اسم حسابك على Instagram أو TikTok؟ سأراجع ملفك وأعرض عليك الحملات المناسبة.",
+    aWords:"يسعدني أن أساعدك. ما رابط متجرك؟ سأقرأ ما تبيعه وأجيبك من هناك.",
+    note:"ردود للتوضيح فقط، لتبيّن أين يذهب كل إدخال. الوكلاء الحقيقيون يردّون داخل المحادثة.", again:"جرّب مثالًا آخر",
+  },
+};
+let L = "en";
+const $ = id => document.getElementById(id);
+const box = $("box"), hintEl = $("hint"), under = $("under"), field = $("field"), next = $("next");
+
+/* The routing rules, the same as the landing build (lib/field.ts). */
+const DOMAIN = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+const SOCIAL = /(^|\.)(instagram|tiktok|snapchat|youtube)\.com$/;
+const HANDLE = /^[a-z0-9._]{1,30}$/;
+const SAYS_CREATOR = /\b(i'?m|i am|im|as)\s+(an?\s+)?(content\s+|ugc\s+)?(creator|influencer|tiktoker|youtuber|blogger|vlogger)\b|\bjoin\s+as\s+(an?\s+)?(content\s+)?(creator|influencer)\b|(أنا|انا)\s+(صانع|صانعة|مؤثر|مؤثرة|انفلونسر|إنفلونسر|بلوقر|بلوجر)/i;
+const host = r => r.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/.*$/,"");
+const handleOf = r => {
+  const s = r.trim().toLowerCase().replace(/[?#].*$/,"");
+  const last = s.replace(/^[a-z]+:\/\//,"").replace(/^[^/\s]+\.[a-z]{2,}\//,"").split("/").filter(Boolean).pop() || "";
+  const k = last.replace(/^@/,"");
+  return HANDLE.test(k) && !/^([a-z0-9-]+\.)?(instagram|tiktok)\.com$/.test(k) ? "@"+k : null;
+};
+function read(raw){
+  const t = raw.trim(); if(!t) return null;
+  if(!/\s/.test(t)){
+    if(t.startsWith("@")){ const h = handleOf(t); if(h) return {kind:"handle",v:h}; }
+    if(DOMAIN.test(t)){ const u = host(t); if(!SOCIAL.test(u)) return {kind:"store",v:u}; const h = handleOf(t); return h?{kind:"handle",v:h}:{kind:"words",v:t}; }
+  }
+  return {kind: SAYS_CREATOR.test(t) ? "creator" : "words", v:t};
+}
+const markOf = e => e.kind==="store" ? "store" : e.kind==="words" ? "words" : "handle";
+function setMark(m){ document.querySelectorAll("[data-m]").forEach(el => el.dataset.on = String(el.dataset.m===m)); }
+
+/* The typed examples loop. */
+const MARKS = ["store","handle","words"]; let hi = 0, timer, shown = "";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const write = t => { shown = t; hintEl.textContent = t; };
+function typeIn(n){ const t = T[L].hints[hi]; write(t.slice(0,n)); timer = setTimeout(n<t.length ? ()=>typeIn(n+1) : del, n<t.length ? 85 : 2200); }
+function del(){ if(!shown.length){ hi=(hi+1)%3; if(!box.value) setMark(MARKS[hi]); timer=setTimeout(()=>typeIn(1),85); return; } write(shown.slice(0,-1)); timer=setTimeout(del,35); }
+function startHints(){ clearTimeout(timer); hi=0; write(T[L].hints[0]); if(!box.value) setMark("store"); if(!reduced) timer=setTimeout(del,2200); }
+
+function line(text, kind){ under.dataset.kind = kind||""; under.innerHTML = ""; if(!text) return; const i=document.createElement("i"); const s=document.createElement("span"); s.dir=T[L].dir; s.textContent=text; under.append(i,s); }
+function refresh(){
+  const e = read(box.value), t = T[L];
+  field.dataset.invalid = "false";
+  box.dir = e && (e.kind==="words"||e.kind==="creator") ? "auto" : "ltr";
+  setMark(e ? markOf(e) : MARKS[hi]);
+  $("send").disabled = !e;
+  line("");
+}
+function submit(){
+  const e = read(box.value), t = T[L];
+  if(!e){ field.dataset.invalid="true"; line(t.invalid,"error"); box.focus(); return; }
+  const creator = e.kind==="handle" || e.kind==="creator";
+  $("agent").textContent = creator ? "MoonSearch AI" : "MoonShot AI";
+  $("who").textContent = creator ? t.creator : t.brand;
+  $("you").textContent = box.value.trim();
+  $("reply").textContent = e.kind==="store" ? t.aStore(e.v) : e.kind==="handle" ? t.aHandle(e.v) : e.kind==="creator" ? t.aCreator : t.aWords;
+  next.hidden = false;
+  next.style.animation = "none"; void next.offsetWidth; next.style.animation = "";
+  next.scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});
+}
+function paint(){
+  const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  $("lang").textContent = t.lang; $("send").setAttribute("aria-label", t.send);
+  const ul = $("chips"); ul.innerHTML = "";
+  t.chips.forEach(c => { const li=document.createElement("li"), b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=c; b.dir="auto";
+    b.onclick = () => { box.value=c; refresh(); submit(); }; li.append(b); ul.append(li); });
+  next.hidden = true; refresh(); startHints();
+}
+box.addEventListener("input", () => { next.hidden = true; refresh(); });
+box.addEventListener("keydown", e => { if(e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); submit(); } });
+$("form").addEventListener("submit", e => { e.preventDefault(); submit(); });
+$("lang").onclick = () => { L = L==="en" ? "ar" : "en"; box.value=""; paint(); };
+$("again").onclick = () => { box.value=""; next.hidden=true; refresh(); box.focus(); };
+paint();
+</script>
+</body>
+</html>
