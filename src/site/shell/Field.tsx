@@ -423,7 +423,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
           <span
             aria-hidden
             /* Bottom left of the composer, level with Start: what HeyMoon takes the text for. */
-            className="pointer-events-none absolute bottom-2.5 left-2.5 grid size-11 place-items-center text-lp-ink/45 sm:size-12"
+            className="pointer-events-none absolute bottom-2.5 left-2.5 grid size-11 place-items-center text-lp-ink/45 sm:bottom-3 sm:left-3 sm:size-10"
           >
             <Globe
               size={19}
@@ -491,12 +491,12 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
             aria-label={going ? copy.going : copy.cta}
             /* Inactive until something is typed (Mostafa, 15 Dec): a pale square that cannot be pressed. */
             disabled={!entry && !going}
-            className="absolute bottom-2.5 end-2.5 grid size-11 place-items-center rounded-control bg-lp-ink text-white transition-colors hover:bg-lp-ink/85 disabled:cursor-not-allowed disabled:bg-lp-ink/12 disabled:text-lp-ink/35 sm:size-12"
+            className="absolute bottom-2.5 end-2.5 grid size-11 place-items-center rounded-control bg-lp-ink text-white transition-colors hover:bg-lp-ink/85 disabled:cursor-not-allowed disabled:bg-lp-ink/12 disabled:text-lp-ink/35 sm:bottom-3 sm:end-3 sm:size-10"
           >
             {going ? (
               <Moon working size={17} className="text-white" />
             ) : (
-              <ArrowUp size={20} weight="bold" />
+              <ArrowUp size={18} weight="bold" />
             )}
           </button>
         </div>
