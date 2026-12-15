@@ -52,11 +52,11 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
 .caret{display:inline-block;width:1px;height:22px;background:rgba(18,21,27,.45);margin-inline-start:1px;animation:blink 1.1s steps(1) infinite}
 .box:focus-within .caret{visibility:hidden}
 @keyframes blink{50%{opacity:0}}
-.mark{position:absolute;left:10px;bottom:10px;width:48px;height:48px;display:grid;place-items:center;color:rgba(18,21,27,.45);pointer-events:none}
+.mark{position:absolute;left:12px;bottom:12px;width:40px;height:40px;display:grid;place-items:center;color:rgba(18,21,27,.45);pointer-events:none}
 .mark>*{grid-area:1/1;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .mark>[data-on=false]{opacity:0;transform:translateY(4px)}
 .mark .at{font-size:19px;font-weight:500;line-height:1}
-.send{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .15s}
+.send{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .15s}
 .send:hover{background:rgba(18,21,27,.85)}
 .send:disabled{background:rgba(18,21,27,.12);color:rgba(18,21,27,.35);cursor:not-allowed}
 .send:focus-visible,.lang:focus-visible,.chip:focus-visible,.again:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -64,7 +64,9 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
   .box{height:124px}
   textarea{height:66px;padding:16px 20px 0;font-size:17px}
   .hint{left:20px;top:16px;font-size:17px}
-  .mark,.send{width:44px;height:44px}
+  .mark,.send{width:44px;height:44px;bottom:10px}
+  .mark{left:10px}
+  .send{right:10px}
 }
 .under{min-height:22px;margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:rgba(18,21,27,.72);text-align:center}
 .under i{width:6px;height:6px;border-radius:50%;background:var(--brand-400);flex:none}
@@ -117,7 +119,7 @@ textarea:not(:placeholder-shown)+.hint{visibility:hidden}
         <svg data-m="words" data-on="false" width="19" height="19" viewBox="0 0 256 256" fill="currentColor"><path d="M197.600 144.700 146 125.700l-19-51.700a15.900 15.900 0 0 0-29.900 0l-19 51.700-51.700 19a15.900 15.900 0 0 0 0 29.900l51.600 19 19 51.700a15.900 15.900 0 0 0 29.900 0l19-51.700 51.700-19a15.900 15.900 0 0 0 0-29.900Zm-57.200 34a15.900 15.900 0 0 0-9.400 9.400l-19 51.600-19-51.600a15.900 15.900 0 0 0-9.400-9.400l-51.600-19 51.600-19a15.900 15.900 0 0 0 9.400-9.400l19-51.600 19 51.600a15.900 15.900 0 0 0 9.400 9.400l51.600 19ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8Zm104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8Z"/></svg>
       </span>
       <button class="send" type="submit" id="send">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>
       </button>
     </form>
     <p class="under" id="under" role="status"></p>
