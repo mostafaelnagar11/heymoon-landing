@@ -1,0 +1,1 @@
+import{bt as e}from"./audience-DOiWT00t.js";function t(t){return e(t)&&`offsetHeight`in t&&!(`ownerSVGElement`in t)}export{t};

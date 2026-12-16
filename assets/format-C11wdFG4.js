@@ -1,0 +1,1 @@
+var e=e=>`$${Math.round(e).toLocaleString(`en-US`)}`,t=e=>`${(Math.max(0,e)/1e3).toFixed(1)}s`;export{t as n,e as t};

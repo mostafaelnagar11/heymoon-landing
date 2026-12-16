@@ -1,0 +1,1 @@
+import{Dt as e}from"./audience-DOiWT00t.js";var t=e(),n=`M12 1.6c0 5.2 5.2 10.4 10.4 10.4C17.2 12 12 17.2 12 22.4 12 17.2 6.8 12 1.6 12 6.8 12 12 6.8 12 1.6Z`;function r({size:e=24,className:r=``}){return(0,t.jsx)(`svg`,{viewBox:`0 0 24 24`,width:e,height:e,fill:`currentColor`,className:r,"aria-hidden":!0,focusable:`false`,children:(0,t.jsx)(`path`,{d:n})})}export{r as t};
