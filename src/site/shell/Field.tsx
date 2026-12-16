@@ -7,6 +7,7 @@
    starts one). One draft per audience: a URL is never a
    valid handle (ruling 25). Reads the URGENT audience. */
 
+import { i18n } from "@heymoon/web-kit/i18n";
 import { reportEvent } from "@heymoon/web-kit/visitor";
 import { toast } from "@moontech-org/tool-web-core/toast";
 import { animate } from "motion/react";
@@ -81,6 +82,7 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
   const [going, setGoing] = useState(false);
   /* A handle, or somebody saying it is a creator, answered with "coming soon". Cleared on the next edit. */
   const [soon, setSoon] = useState(false);
+  const rtl = i18n.language.startsWith("ar");
   /* Signed in, and another store was typed: the store, while the brand picks. Cleared on the next edit. */
   const [ask, setAsk] = useState<string | null>(null);
   /* Signed in, and the brand chose "Sign in with a new brand": what it types next starts a new sign-in. */
@@ -424,12 +426,16 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
             hint and the layout stay as they are, and it comes back focused on "Start with another store". */}
         <div
           className={`contents ${card ? "invisible" : ""}`}
+          /* The Arabic page's box is rtl (Mostafa, 16 Dec): typing starts on the right, the icon sits on the
+             right and the send button on the left. Each line still reads in its own order (plaintext bidi), so
+             a link or an @handle is not turned around. */
+          dir={rtl ? "rtl" : undefined}
           {...inertProp(card)}
         >
           <span
             aria-hidden
             /* Bottom left of the composer, level with Start: what HeyMoon takes the text for. */
-            className="pointer-events-none absolute bottom-2.5 left-2.5 grid size-11 place-items-center text-lp-ink/45 sm:bottom-3 sm:left-3 sm:size-10"
+            className="pointer-events-none absolute bottom-2.5 start-2.5 grid size-11 place-items-center text-lp-ink/45 sm:bottom-3 sm:start-3 sm:size-10"
           >
             <Globe
               size={19}
@@ -468,7 +474,8 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
             aria-invalid={invalid}
             aria-describedby={errorId}
             /* A link or a handle reads left to right; words take the direction of their own language. */
-            dir={entry?.kind === "words" || entry?.kind === "creator" ? "auto" : "ltr"}
+            dir={rtl ? "rtl" : entry?.kind === "words" || entry?.kind === "creator" ? "auto" : "ltr"}
+            style={rtl ? { unicodeBidi: "plaintext" } : undefined}
             inputMode="text"
             autoComplete="off"
             autoCapitalize="none"
@@ -482,10 +489,13 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
           <p
             aria-hidden
             data-hint
-            className={`${s.hint} pointer-events-none absolute left-0 top-0 flex h-[25px] items-center pl-5 mt-4 text-[17px] tracking-[-0.01em] text-lp-ink/60 sm:mt-5 sm:pl-6 sm:text-[18px]`}
-            dir="ltr"
+            className={`${s.hint} pointer-events-none absolute inset-x-0 top-0 flex h-[25px] items-center px-5 mt-4 text-[17px] tracking-[-0.01em] text-lp-ink/60 sm:mt-5 sm:px-6 sm:text-[18px]`}
+            /* auto: links and handles read ltr from the left; the Arabic sentence ("اسأل HeyMoon أي شيء") types from the right, in its own order. */
+            dir={rtl ? "rtl" : "auto"}
           >
-            <span ref={hintRef}>{ssrHint}</span>
+            <span ref={hintRef} style={rtl ? { unicodeBidi: "plaintext" } : undefined}>
+              {ssrHint}
+            </span>
             <span
               className={`${s.caret} ms-px inline-block h-[22px] w-px bg-lp-ink/45 motion-safe:animate-caret`}
             />

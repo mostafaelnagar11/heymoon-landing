@@ -88,7 +88,8 @@ export function MockCurve({ rungs, label, drawn }: MockCurveProps) {
   const pillW = 16 + last.multipleText.length * 6.6;
 
   return (
-    <div aria-hidden className={FRAME}>
+    /* A chart: phases run left to right in both languages, so the labels stay under their points. */
+    <div aria-hidden dir="ltr" className={FRAME}>
       <div
         className={`overflow-hidden rounded-[18px] px-4 pb-3 pt-3.5 ${CARD}`}
       >

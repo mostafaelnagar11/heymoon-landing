@@ -2,6 +2,7 @@
    prototype has no backend, so the field hands each entry here (Field.tsx, VITE_PROTOTYPE) instead
    of opening the chat. The card says plainly that the replies are samples. */
 import { useEffect, useState } from "react";
+import { i18n } from "@heymoon/web-kit/i18n";
 import { siteCopy } from "../copy";
 import type { Entry } from "../lib/field";
 
@@ -49,6 +50,7 @@ export function SampleReply({ className = "" }: { className?: string }) {
     <section
       id="hm-sample"
       key={n}
+      dir={i18n.language.startsWith("ar") ? "rtl" : "ltr"}
       aria-live="polite"
       className={`mx-4 w-[calc(100%-32px)] max-w-[580px] rounded-[20px] bg-white/80 px-5 pt-[18px] pb-5 text-start text-lp-ink shadow-[0_0_0_1px_rgba(18,21,27,.08)] motion-safe:animate-fade-up ${className}`}
     >

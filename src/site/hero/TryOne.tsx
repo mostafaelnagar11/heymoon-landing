@@ -1,5 +1,6 @@
 /* The prototype's examples under the hero field ("Try one"): a tap writes the example into the field,
    as if typed, and focuses it. The field takes it from there (lib/field.ts decides who answers). */
+import { i18n } from "@heymoon/web-kit/i18n";
 import { siteCopy } from "../copy";
 import { els } from "../lib/signals";
 
@@ -16,7 +17,10 @@ function fill(text: string) {
 export function TryOne({ className = "" }: { className?: string }) {
   const copy = siteCopy().shared.tryOne;
   return (
-    <div className={`flex flex-col items-center gap-2.5 px-4 ${className}`}>
+    <div
+      dir={i18n.language.startsWith("ar") ? "rtl" : "ltr"}
+      className={`flex flex-col items-center gap-2.5 px-4 ${className}`}
+    >
       <p className="text-[12px] font-semibold uppercase tracking-[.08em] text-lp-ink/45 rtl:tracking-normal">
         {copy.label}
       </p>

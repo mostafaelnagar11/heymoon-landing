@@ -50,8 +50,13 @@ const Promo = named(() => import("./promo/Promo"), "Promo");
 
 /** div.landing-root: data-dawn is set by startDawn(); relative; isolate. */
 function LandingRoot({ children }: { children: ReactNode }) {
+  /* The Arabic page reads right to left, all of it (Mostafa, 16 Dec); English stays left to right. */
+  const { i18n } = useTranslation();
   return (
-    <div dir="ltr" className="landing-root relative isolate">
+    <div
+      dir={i18n.language.startsWith("ar") ? "rtl" : "ltr"}
+      className="landing-root relative isolate"
+    >
       {children}
     </div>
   );
@@ -136,7 +141,8 @@ function Page({ initial }: { initial: Audience }) {
 function useLtrDocument(language: string) {
   useLayoutEffect(() => {
     const root = document.documentElement;
-    root.dir = "ltr";
+    /* Arabic is rtl through and through now (Mostafa, 16 Dec), so everything that mirrors follows it. */
+    root.dir = language.startsWith("ar") ? "rtl" : "ltr";
     return () => {
       root.dir = language.startsWith("ar") ? "rtl" : "ltr";
     };
