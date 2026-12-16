@@ -32,7 +32,7 @@ function Lines({
           className="line"
           style={{ "--i": i } as React.CSSProperties}
         >
-          <span className={i === grad ? "grad-text-night" : undefined}>
+          <span dir="auto" className={i === grad ? "grad-text-night" : undefined}>
             {text}
           </span>
         </span>

@@ -24,6 +24,7 @@ import type { FieldProps } from "../contracts";
 import { siteCopy } from "../copy";
 import type { Audience } from "../data/types";
 import { PrivacyNote } from "../hero/PrivacyNote";
+import { SAMPLE_EVENT } from "../hero/SampleReply";
 import { useAudience, useWorld } from "../lib/audience";
 import {
   chatHref,
@@ -321,6 +322,11 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
       return;
     }
     clearError();
+    /* The prototype (GitHub Pages) has no backend: a sample reply under the hero stands in for the chat. */
+    if (import.meta.env.VITE_PROTOTYPE) {
+      window.dispatchEvent(new CustomEvent(SAMPLE_EVENT, { detail: { entry: read, raw } }));
+      return;
+    }
     /* A creator: MoonSearch AI's conversation. There is no creator product behind the landing yet, so
        this is where it hands over once there is; until then, the "opens soon" line. */
     if (read.kind === "handle" || read.kind === "creator") {

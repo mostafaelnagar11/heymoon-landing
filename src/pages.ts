@@ -50,6 +50,14 @@ export function pathOf(page: Page, language: Language): string {
 export const urlOf = (page: Page, language: Language) =>
   SITE_URL + (pathOf(page, language) === "/" ? "/" : pathOf(page, language));
 
+/* The site's base path: "/" on heymoon.ai, a sub-folder when the prototype is hosted on GitHub Pages. */
+const BASE = (import.meta.env?.BASE_URL ?? "/").replace(/\/$/, "");
+/** A browser path without the base, as the page table spells it. */
+export const stripBase = (p: string): string =>
+  BASE && (p === BASE || p.startsWith(`${BASE}/`)) ? p.slice(BASE.length) || "/" : p;
+/** A page path as the browser needs it: under the base. */
+export const withBase = (p: string): string => (BASE && p.startsWith("/") ? BASE + p : p);
+
 /** The language a path is in: /en and /en/... are English; /, /ar/... (and anything else) Arabic. */
 export function languageOf(pathname: string): Language {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ar";

@@ -14,10 +14,14 @@ import { Field } from "../shell/Field";
 import { Horizon } from "../shell/Horizon";
 import { Sky } from "../sky/Sky";
 import { LIFT, SKY, TOAST } from "../tokens";
+import { siteCopy } from "../copy";
+import { useAudience } from "../lib/audience";
 import { Chips } from "./Chips";
 import { Headline } from "./Headline";
 import s from "./hero.module.css";
 import { PrivacyNote } from "./PrivacyNote";
+import { SampleReply } from "./SampleReply";
+import { TryOne } from "./TryOne";
 
 /** Which hero ships. "centered": white, the switch, the H1, the field and the chips centred, and nothing behind
     them (Mostafa, 20 Oct: "remove the star and the animation behind it, make the background white and bring the
@@ -61,6 +65,20 @@ function useLift() {
   return { content: { opacity, transform }, dim, sinkDesktop, sinkPhone };
 }
 
+const PROTOTYPE = Boolean(import.meta.env.VITE_PROTOTYPE);
+
+/** The line under the H1, for the audience that has one. */
+function Lead() {
+  const { audience } = useAudience();
+  const lead = (siteCopy()[audience] as { lead?: string }).lead;
+  if (!lead) return null;
+  return (
+    <p dir="auto" className="dawn-fade mt-5 max-w-[500px] px-4 text-center text-[17px] leading-[1.55] text-lp-ink/60 sm:text-[19px]">
+      {lead}
+    </p>
+  );
+}
+
 export function Hero() {
   return HERO_VARIANT === "centered" ? <CenteredHero /> : <HorizonHero />;
 }
@@ -86,6 +104,7 @@ function CenteredHero() {
           style={content}
         >
           <Headline stacked tone="paper" className={s.eHeadline} />
+          <Lead />
         </m.div>
         <m.div
           className={s.eField}
@@ -101,11 +120,16 @@ function CenteredHero() {
           data-probe-scroll=""
           style={content}
         >
-          <Chips tone="paper" className={`${s.chips} ${s.eChips} dawn-fade`} />
+          {PROTOTYPE ? (
+            <TryOne className="dawn-fade" />
+          ) : (
+            <Chips tone="paper" className={`${s.chips} ${s.eChips} dawn-fade`} />
+          )}
           <PrivacyNote
             tone="paper"
             className={`${s.chips} ${s.privacy} dawn-fade`}
           />
+          {PROTOTYPE && <SampleReply className="mt-6" />}
         </m.div>
       </div>
       <m.div

@@ -25,6 +25,8 @@ const kit = [
 const bff = process.env.BFF_DEV_URL || "http://localhost:3001";
 
 export default defineConfig(({ isSsrBuild }) => ({
+  /* BASE=/heymoon-landing/ builds the prototype for GitHub Pages; heymoon.ai is served from the root. */
+  base: process.env.BASE || "/",
   plugins: [
     babel({ include: /\.[jt]sx?$/, exclude: /node_modules/, presets: [reactCompilerPreset()] }),
     react(),

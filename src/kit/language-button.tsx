@@ -2,7 +2,7 @@
    SEO brief, task 10), so crawlers follow it. A click also stores the choice in
    the hm_lang cookie, which stops the edge's UAE redirect for good. */
 import { useTranslation } from "react-i18next";
-import { alternateOf } from "../pages";
+import { alternateOf, stripBase, withBase } from "../pages";
 import { type Language, rememberLanguage } from "./i18n";
 import { withTracking } from "./navigate";
 
@@ -12,8 +12,8 @@ export function LanguageButton({ className }: { className?: string } = {}) {
   const { i18n, t } = useTranslation();
   const current: Language = i18n.language.startsWith("ar") ? "ar" : "en";
   const other: Language = current === "ar" ? "en" : "ar";
-  const path = typeof window === "undefined" ? undefined : window.location.pathname;
-  const href = alternateOf(path, other);
+  const path = typeof window === "undefined" ? undefined : stripBase(window.location.pathname);
+  const href = withBase(alternateOf(path, other));
   return (
     <a
       href={href}

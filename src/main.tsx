@@ -2,12 +2,12 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { initI18n } from "./kit/i18n";
 import { withTracking } from "./kit/navigate";
-import { languageOf, pageOf } from "./pages";
+import { languageOf, pageOf, stripBase } from "./pages";
 import { views } from "./views";
 import "./styles.css";
 
 // The language is the URL's (src/pages.ts), so the browser renders exactly what the prerender did.
-initI18n(languageOf(window.location.pathname));
+initI18n(languageOf(stripBase(window.location.pathname)));
 
 /* Links into the app (the dashboard sign-in, the chat) carry this page's UTMs and click ids,
    so HubSpot sees where the brand came from (the SEO brief, task 12). The field's own
@@ -22,7 +22,7 @@ document.addEventListener(
 );
 
 const root = document.getElementById("root") as HTMLElement;
-const View = views[pageOf(window.location.pathname)?.slug ?? ""] ?? views[""];
+const View = views[pageOf(stripBase(window.location.pathname))?.slug ?? ""] ?? views[""];
 const app = (
   <StrictMode>
     <View />

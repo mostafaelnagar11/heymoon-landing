@@ -27,7 +27,7 @@ function build() {
     shared: s.shared,
     brands: {
       ...brands,
-      h1: { ...brands.h1, gradDesktop: 1, gradPhone: 2 },
+      h1: { ...brands.h1, gradDesktop: 2, gradPhone: 2 },
       field: {
         ...brands.field,
         icon: "globe",

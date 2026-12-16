@@ -62,7 +62,7 @@ function fontPreloads(): string {
     }
   }
   return [...fonts]
-    .map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`)
+    .map((f) => `<link rel="preload" href="${process.env.BASE || "/"}${f}" as="font" type="font/woff2" crossorigin />`)
     .join("\n    ");
 }
 

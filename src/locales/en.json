@@ -36,6 +36,7 @@
         "continue": "Continue chat"
       },
       "field": {"label": "Your store link, your handle, or what you need", "hints": ["yourstore.com", "@yourhandle", "Ask HeyMoon anything"], "invalid": "Type your store link, your handle, or what you need."},
+      "tryOne": {"label": "Try one", "chips": ["I need creators for my store", "I am a creator and I want to join", "How does it work?", "How much does it cost?"], "brand": "Brand", "creator": "Creator", "store": "Reading {{v}} now: your products, your prices and who buys from you. Your campaign plan is next.", "handle": "Checking {{v}}: your audience, your recent posts and what they sell. Then I'll show you the campaigns that fit.", "creatorReply": "Welcome. What is your Instagram or TikTok handle? I'll check your profile and show you the campaigns that fit.", "words": "Happy to help. What is your store link? I'll read what you sell and answer from there.", "note": "Sample replies, to show where each entry goes. The real agents answer in the chat.", "again": "Try another"},
       "creatorsSoon": "HeyMoon for creators opens soon.",
       "language": "العربية",
       "privacy": {
@@ -48,11 +49,8 @@
         "title": "HeyMoon.AI for brands",
         "description": "Paste your store link. HeyMoon builds a complete creator campaign around what you sell, and guarantees the sales."
       },
-      "h1": {
-        "sentence": "A campaign in fifteen seconds. Sales, guaranteed.",
-        "desktop": ["A campaign in fifteen seconds.", "Sales, guaranteed."],
-        "phone": ["A campaign in", "fifteen seconds.", "Sales, guaranteed."]
-      },
+      "h1": {"sentence": "Creator campaigns, with the ROAS guaranteed.", "desktop": ["Creator campaigns,", "with the ROAS", "guaranteed."], "phone": ["Creator campaigns,", "with the ROAS", "guaranteed."]},
+      "lead": "Seven AI agents match your bestsellers with creators across the GCC and guarantee the return.",
       "field": {
         "label": "Your store link or brand name",
         "placeholder": "yourstore.com",

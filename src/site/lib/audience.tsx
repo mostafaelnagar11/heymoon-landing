@@ -33,7 +33,7 @@ import {
 } from "./scroll";
 import { getSignal, setSignal } from "./signals";
 
-import { homeOf, LANGUAGES } from "../../pages";
+import { homeOf, LANGUAGES, stripBase, withBase } from "../../pages";
 
 /* Brands live at the home page of the page's language (/ in Arabic, /en in English). */
 export const PATHS = {
@@ -137,7 +137,7 @@ export function AudienceProvider({
         window.history.replaceState(
           window.history.state,
           "",
-          PATHS[next] + window.location.search + window.location.hash,
+          withBase(PATHS[next]) + window.location.search + window.location.hash,
         );
         // 6. Title and the polite announcement.
         document.title = siteCopy()[next].meta.title;
@@ -186,7 +186,7 @@ export function AudienceProvider({
      `initial` again while the URL says the other audience. The URL is the truth: sync to it, without
      animating. On a normal hydration the two agree and nothing happens. */
   useIsoLayoutEffect(() => {
-    const fromUrl = audienceOfPath(window.location.pathname);
+    const fromUrl = audienceOfPath(stripBase(window.location.pathname));
     if (fromUrl && fromUrl !== current.current) {
       current.current = fromUrl;
       setState((s) => ({ ...s, audience: fromUrl }));
@@ -303,5 +303,5 @@ export function useAudienceLink(
     },
     [to, source, audience, select],
   );
-  return { href: PATHS[to], onClick };
+  return { href: withBase(PATHS[to]), onClick };
 }
