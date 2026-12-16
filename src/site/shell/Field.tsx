@@ -475,7 +475,8 @@ export function Field({ id, placement, tone = "night" }: FieldProps) {
             aria-describedby={errorId}
             /* A link or a handle reads left to right; words take the direction of their own language. */
             dir={rtl ? "rtl" : entry?.kind === "words" || entry?.kind === "creator" ? "auto" : "ltr"}
-            style={rtl ? { unicodeBidi: "plaintext" } : undefined}
+            /* plaintext only once there is text: on an empty field it puts the caret on the left in Arabic. */
+            style={rtl && value ? { unicodeBidi: "plaintext" } : undefined}
             inputMode="text"
             autoComplete="off"
             autoCapitalize="none"
