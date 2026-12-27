@@ -899,7 +899,6 @@ html[dir=rtl] dd[dir=auto],html[dir=rtl] .num,html[dir=rtl] .wanum,html[dir=rtl]
 .vcard.hero video{aspect-ratio:9/16;object-fit:cover}
 .vwall.n1{grid-template-columns:minmax(0,330px)}
 .vwall figcaption,.spot figcaption,.vcard.hero figcaption{text-align:center}
-.pcard .vframe,.vwall .vframe{box-shadow:0 18px 34px -22px rgba(31,18,90,.45),inset 0 0 0 1.5px #2a2350}
 .cthumb img[src*=maison]{object-position:50% 57%}
 .cthumb img[src*=rightbite]{object-position:50% 14%}
 @media (min-width:981px){.vcard.hero{margin-inline:auto 0}}
@@ -933,9 +932,68 @@ main>.phero:only-child .lead [lang=en]{display:block}
 .wanum{margin-top:14px;padding:0!important}
 @media (min-width:981px){.checks:not(.two):has(>li:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.band.white .sells .num{font-size:2.5rem;min-width:62px}.chero>.moon{--m:190px;top:-100px;inset-inline-start:-100px}}
-.prog .pm{background:var(--violet);border-radius:50%;-webkit-mask:radial-gradient(circle 11px at 64% 38%,transparent 96%,#000);mask:radial-gradient(circle 11px at 64% 38%,transparent 96%,#000)}
+/* no moon on the sales bar */
+.prog .pm{display:none}.prog{margin-top:6px}
 @media (max-width:640px){.sky .moon{--m:220px;top:-20px;inset-inline-end:-130px}}
 @media (min-width:981px){.st-step{opacity:.45}}
+/* English home headline: same two lines as the Arabic one */
+html[lang=en] .hero h1{font-size:clamp(2.4rem,4.9vw,4.4rem);line-height:1.08}
+@media (min-width:1160px){html[lang=en] .hero h1{width:1112px;margin-inline:calc(50% - 556px)}}
+html[lang=en] .sky .moon{inset-inline-end:-20%;top:-30%}
+@media (max-width:1100px){html[lang=en] .sky .moon{inset-inline-end:-240px;top:-160px}}
+@media (max-width:640px){html[lang=en] .sky .moon{inset-inline-end:-150px;top:-40px}}
+/* no moon above the 3X card (Mostafa, 27 Dec) */
+.tmoon{display:none}
+@media (min-width:981px){.ladder{padding-top:20px}}
+/* campaign clips in an iPhone 18 Pro (silver), drawn to Apple's published front view: body 71.9 x 150 mm, every size below is a share of
+   the phone width --pw. The 9:16 clip sits under the status bar; the sound button sits in the black bar below it, never on the clip */
+.vframe{--pw:290px;box-sizing:border-box;width:var(--pw)!important;max-width:none;height:calc(var(--pw)*2.086);margin-inline:auto;overflow:visible;isolation:isolate;
+  padding:calc(var(--pw)*.172) calc(var(--pw)*.035) 0;border-radius:calc(var(--pw)*.182);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' fill='%23fff'%3E%3Ctext x='43' y='26.3' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='12.5' font-weight='600' text-anchor='middle'%3E9:41%3C/text%3E%3Crect x='139' y='22.4' width='2.4' height='3.6' rx='.7'/%3E%3Crect x='142.6' y='20.7' width='2.4' height='5.3' rx='.7'/%3E%3Crect x='146.2' y='18.8' width='2.4' height='7.2' rx='.7'/%3E%3Crect x='149.8' y='16.8' width='2.4' height='9.2' rx='.7'/%3E%3Crect x='157' y='17' width='16.5' height='9' rx='2.8' fill='none' stroke='%23fff' stroke-opacity='.45'/%3E%3Crect x='158.5' y='18.5' width='13.5' height='6' rx='1.6'/%3E%3Cpath d='M174.7 20v3a1.7 1.7 0 0 0 0-3z' fill-opacity='.5'/%3E%3C/svg%3E") 0 calc(var(--pw)*.0025)/100% auto no-repeat #000;
+  box-shadow:inset 0 0 0 calc(var(--pw)*.003) #a9abb2,inset 0 0 0 calc(var(--pw)*.013) #e9eaed,inset 0 0 0 calc(var(--pw)*.018) #8f9199,0 40px 60px -30px rgba(31,18,90,.5),0 14px 26px -14px rgba(31,18,90,.3)}
+/* Dynamic Island: the smaller one */
+.vframe::before{content:"";position:absolute;top:calc(var(--pw)*.064);left:38.75%;width:22.5%;height:calc(var(--pw)*.09);margin:0;border-radius:99px;background:radial-gradient(circle at 84% 50%,#2a3a6b 0 7%,#131728 8% 15%,transparent 16%) #111116;box-shadow:none}
+/* action, volume and side buttons */
+.vframe::after,.phone::after{content:"";position:absolute;inset:0 calc(var(--pw)*-.007);z-index:-1;border-radius:0;box-shadow:none;pointer-events:none;--b:linear-gradient(#a3a5ad,#a3a5ad);--w:calc(var(--pw)*.0085);
+  background:var(--b) 0 21.6%/var(--w) 4.8% no-repeat,var(--b) 0 31%/var(--w) 7.4% no-repeat,var(--b) 0 41%/var(--w) 7.4% no-repeat,var(--b) 100% 35.3%/var(--w) 11.9% no-repeat}
+.vframe video,.vcard.hero video,.pcard video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:calc(var(--pw)*.05);background:#15131f}
+/* trim the edges recorded into two of the clips */
+.vframe video[poster*="dkny-1"]{transform:scale(1.07);transform-origin:80% 50%;clip-path:inset(3.27% 1.31% 3.27% 5.23% round 13px)}
+.vframe video[poster*="rightbite"]{object-position:50% 17%;transform:scale(1.06);clip-path:inset(2.83% round 13px)}
+.vsound{inset:auto auto calc(var(--pw)*.147) 50%;transform:translate(-50%,50%);height:32px;padding:0 14px;gap:7px;border-radius:99px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:none;backdrop-filter:none;font-size:12px;white-space:nowrap}
+.vsound svg{width:15px;height:15px}
+.vframe:hover .vsound{background:rgba(255,255,255,.22)}.vframe.on .vsound{background:var(--violet)}
+.night .vframe,.chero .vframe{box-shadow:inset 0 0 0 calc(var(--pw)*.003) #a9abb2,inset 0 0 0 calc(var(--pw)*.013) #e9eaed,inset 0 0 0 calc(var(--pw)*.018) #8f9199,0 40px 80px -30px rgba(124,92,255,.45)}
+/* proof cards: phone on a soft stage, words and figures below, one left edge */
+.pcard{--pw:236px;--stage:calc(var(--pw)*2.086 + 60px);position:relative;padding:0;gap:0;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0 0 auto;height:var(--stage);background:radial-gradient(90% 60% at 50% 45%,#fff 0,transparent 70%),linear-gradient(#ece7fd,#f6f3ff)}
+.pcard>*{position:relative}
+.pcard .vcard{gap:0;padding-top:30px}
+.pcard .vframe{--pw:236px}
+.pcard figcaption{text-align:start;padding:48px 20px 0;gap:4px}
+.pcard figcaption b{font-size:15.5px;line-height:1.45}
+.pcard .pres{margin-top:auto;padding:16px 20px 20px}
+.vcard{gap:20px}
+.cthumb{overflow:hidden}.cthumb img[src*=rightbite]{transform:scale(1.08)}
+/* the "How it works" phone: the same iPhone 18 Pro with a light screen */
+.phone{--pw:288px;box-sizing:border-box;width:var(--pw);height:calc(var(--pw)*2.086);padding:calc(var(--pw)*.035);border-radius:calc(var(--pw)*.182);background:#000;isolation:isolate;
+  box-shadow:inset 0 0 0 calc(var(--pw)*.003) #a9abb2,inset 0 0 0 calc(var(--pw)*.013) #e9eaed,inset 0 0 0 calc(var(--pw)*.018) #8f9199,0 50px 80px -34px rgba(31,18,90,.45),0 16px 30px -16px rgba(31,18,90,.25)}
+.phone .pscr{inset:calc(var(--pw)*.035);border-radius:calc(var(--pw)*.147)}
+.phone .notch{top:calc(var(--pw)*.064);width:22.5%;height:calc(var(--pw)*.09);border-radius:99px;background:radial-gradient(circle at 84% 50%,#2a3a6b 0 7%,#131728 8% 15%,transparent 16%) #000}
+/* status bar and home indicator */
+.phone::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' fill='%2312151b'%3E%3Ctext x='43' y='26.3' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='12.5' font-weight='600' text-anchor='middle'%3E9:41%3C/text%3E%3Crect x='139' y='22.4' width='2.4' height='3.6' rx='.7'/%3E%3Crect x='142.6' y='20.7' width='2.4' height='5.3' rx='.7'/%3E%3Crect x='146.2' y='18.8' width='2.4' height='7.2' rx='.7'/%3E%3Crect x='149.8' y='16.8' width='2.4' height='9.2' rx='.7'/%3E%3Crect x='157' y='17' width='16.5' height='9' rx='2.8' fill='none' stroke='%2312151b' stroke-opacity='.45'/%3E%3Crect x='158.5' y='18.5' width='13.5' height='6' rx='1.6'/%3E%3Cpath d='M174.7 20v3a1.7 1.7 0 0 0 0-3z' fill-opacity='.5'/%3E%3C/svg%3E") 0 calc(var(--pw)*.0025)/100% auto no-repeat,linear-gradient(#12151b,#12151b) 50% calc(100% - var(--pw)*.058)/34% 4px no-repeat}
+@media (max-width:980px){
+  /* small screens: the top of the same phone, cut at the bottom */
+  .mini{display:flex;justify-content:center;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+  .phone.sm{box-shadow:inset 0 0 0 calc(var(--pw)*.003) #a9abb2,inset 0 0 0 calc(var(--pw)*.013) #e9eaed,inset 0 0 0 calc(var(--pw)*.018) #8f9199}
+  .phone.sm{--pw:300px;width:var(--pw);max-width:100%;height:auto;margin:0 auto -6px;padding:calc(var(--pw)*.035) calc(var(--pw)*.035) 0;border-radius:calc(var(--pw)*.182) calc(var(--pw)*.182) 0 0}
+  .phone.sm .scr{padding:calc(var(--pw)*.17) 16px 56px;min-height:270px;border-radius:calc(var(--pw)*.147) calc(var(--pw)*.147) 0 0}
+  .phone.sm::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' fill='%2312151b'%3E%3Ctext x='43' y='26.3' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='12.5' font-weight='600' text-anchor='middle'%3E9:41%3C/text%3E%3Crect x='139' y='22.4' width='2.4' height='3.6' rx='.7'/%3E%3Crect x='142.6' y='20.7' width='2.4' height='5.3' rx='.7'/%3E%3Crect x='146.2' y='18.8' width='2.4' height='7.2' rx='.7'/%3E%3Crect x='149.8' y='16.8' width='2.4' height='9.2' rx='.7'/%3E%3Crect x='157' y='17' width='16.5' height='9' rx='2.8' fill='none' stroke='%2312151b' stroke-opacity='.45'/%3E%3Crect x='158.5' y='18.5' width='13.5' height='6' rx='1.6'/%3E%3Cpath d='M174.7 20v3a1.7 1.7 0 0 0 0-3z' fill-opacity='.5'/%3E%3C/svg%3E") 0 calc(var(--pw)*.0025)/100% auto no-repeat,
+    radial-gradient(circle at 84% 50%,#2a3a6b 0 7%,#131728 8% 15%,transparent 16%) 50% calc(var(--pw)*.064)/22.5% calc(var(--pw)*.09) no-repeat;clip-path:none}
+  .phone.sm::after{inset:0 calc(var(--pw)*-.007) auto;height:calc(var(--pw)*2.086)}
+  .phone.sm .scr{background:radial-gradient(circle calc(var(--pw)*.045) at calc(50% - var(--pw)*.0675) calc(var(--pw)*.074),#000 97%,transparent),radial-gradient(circle calc(var(--pw)*.045) at calc(50% + var(--pw)*.0675) calc(var(--pw)*.074),#000 97%,transparent),linear-gradient(#000,#000) 50% calc(var(--pw)*.029)/calc(var(--pw)*.135) calc(var(--pw)*.09) no-repeat,#fbfaff}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heymoon.ai/en"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://heymoon.ai/en/case-studies"}, {"@type": "ListItem", "position": 3, "name": "Maison Safqa", "item": "https://heymoon.ai/en/case-studies/maison-safqa"}]}, {"@type": "Article", "headline": "34 creators, 91 orders, $30K for Maison Safqa", "description": "34 creators, 91 orders and $30K in tracked revenue: how Maison Safqa grew sales in Saudi Arabia and the UAE over four phases, with every order visible.", "inLanguage": "en", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "HeyMoon", "url": "https://heymoon.ai/"}, "mainEntityOfPage": "https://heymoon.ai/en/case-studies/maison-safqa", "publisher": {"@type": "Organization", "name": "HeyMoon", "url": "https://heymoon.ai/"}}, {"@type": "VideoObject", "name": "Unboxing: Maison Safqa jewellery with code SQ9", "description": "Unboxing: Maison Safqa jewellery with code SQ9 | 34 creators, 91 orders, $30K for Maison Safqa", "inLanguage": "en", "thumbnailUrl": "https://heymoon.ai/assets/video/maison-1.webp", "contentUrl": "https://heymoon.ai/assets/video/maison-1.mp4", "uploadDate": "2026-12-27", "duration": "PT30S"}, {"@type": "VideoObject", "name": "A creator picks Maison Safqa K-beauty deals", "description": "A creator picks Maison Safqa K-beauty deals | 34 creators, 91 orders, $30K for Maison Safqa", "inLanguage": "en", "thumbnailUrl": "https://heymoon.ai/assets/video/maison-2.webp", "contentUrl": "https://heymoon.ai/assets/video/maison-2.mp4", "uploadDate": "2026-12-27", "duration": "PT30S"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many creators worked on the Maison Safqa campaign?", "acceptedAnswer": {"@type": "Answer", "text": "34 creators, each with a tracked code. The top codes surfaced weekly so effort moved to whoever sold."}}, {"@type": "Question", "name": "How did Maison Safqa follow its orders?", "acceptedAnswer": {"@type": "Answer", "text": "It saw orders, revenue and phase progress as they happened, without waiting for a monthly report."}}, {"@type": "Question", "name": "What happened after Phase 4?", "acceptedAnswer": {"@type": "Answer", "text": "It closed on 20 Nov 2026, with 18 orders in a single week in November. Along the way, the brand referred another brand to us."}}, {"@type": "Question", "name": "How much does the first campaign cost?", "acceptedAnswer": {"@type": "Answer", "text": "Your first campaign is $1,000 and covers everything: creator fees, ad spend and campaign management by HeyMoon."}}]}]}</script>
 </head>
