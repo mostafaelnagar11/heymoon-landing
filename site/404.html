@@ -63,7 +63,7 @@ html[lang=ar] .btn{font-family:var(--font-ar)}
 
 /* hero + chat bar */
 .hero{padding:clamp(64px,12vh,140px) 0 56px}
-.hero h1{margin-bottom:.35em;text-wrap:balance}
+.hero h1{margin-bottom:.35em}
 .lead{font-size:clamp(1.05rem,1.55vw,1.2rem);color:var(--muted);max-width:700px}
 .narrow .lead{margin-inline:auto}
 .chat{margin:30px auto 0;max-width:520px;text-align:center}
@@ -309,8 +309,7 @@ table.phases tbody td:nth-child(2){font-weight:600;color:var(--ink)}
 .phero h1{font-size:clamp(1.9rem,4.2vw,3.2rem);max-width:900px}
 .ph-grid{display:block}
 .phero.withchat .ph-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
-/* the chat box is its own card, so no second card around it */
-.ph-chat{padding:0}
+.ph-chat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(18,21,27,.05)}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 20px;font-size:13.5px;color:var(--muted)}
 .crumbs li+li::before{content:"/";margin-inline-end:6px;color:#b8bcc3}
 .crumbs a{color:var(--muted);text-decoration:none}
@@ -376,8 +375,6 @@ table.phases tbody td:nth-child(2){font-weight:600;color:var(--ink)}
 :root{--dot:#7b5ce6;--ease:cubic-bezier(.2,.7,.2,1)}
 h1{letter-spacing:-.035em}
 .hero h1{font-size:clamp(2.6rem,7.4vw,6.2rem);line-height:1.02}
-/* one size down in English: three lines, so the chat box stays on the first screen */
-html[lang=en] .hero h1{font-size:clamp(2.6rem,6.6vw,5.4rem)}
 html[lang=ar] .hero h1{line-height:1.22;font-size:clamp(2.4rem,6.6vw,5.4rem)}
 h2{font-size:clamp(1.7rem,3.5vw,2.9rem);letter-spacing:-.03em}
 .sechead h2{text-wrap:balance}
