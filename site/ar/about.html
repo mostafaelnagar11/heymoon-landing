@@ -57,7 +57,7 @@ a{color:var(--violet)}
 .lbl{font-size:13.5px;color:var(--muted);margin:0 0 14px;font-weight:500}
 
 /* header */
-.top{position:sticky;top:0;z-index:50;padding:12px 16px 0}
+header.top{position:sticky;top:0;z-index:50;padding:12px 16px 0}
 .bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:7px 7px 7px 16px;background:rgba(250,249,247,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(18,21,27,.06)}
 html[dir=rtl] .bar{padding:7px 16px 7px 7px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:650 17px/1 var(--font);letter-spacing:-.01em;white-space:nowrap}
@@ -109,12 +109,25 @@ html[lang=ar] .cb-hint [data-hint]{unicode-bidi:plaintext}
 .cb-send:disabled{background:rgb(18 21 27/.12);color:rgb(18 21 27/.35);cursor:not-allowed}
 @media (min-width:640px){.cb{height:140px}.cb textarea{height:78px;padding:20px 24px 0;font-size:18px}.cb-hint{margin-top:20px;padding:0 24px;font-size:18px}.cb-ic,.cb-send{bottom:12px;width:40px;height:40px}.cb-ic{inset-inline-start:12px}.cb-send{inset-inline-end:12px}}
 .chat[data-invalid=true] .cb{box-shadow:0 0 0 2px #d70015,0 18px 44px -22px rgb(18 21 27/.32)}
-/* a line under the box takes the ticks' place, so nothing moves */
+/* a line under the box takes the pills' place, so nothing moves */
 .cb-under{position:relative}
 .cb-msg{position:absolute;inset:0 0 auto;margin:0;text-align:center;font-size:13px;line-height:1.45;color:rgb(18 21 27/.72)}
 .cb-msg:not(:empty)::before{content:"";display:inline-block;width:6px;height:6px;margin-inline-end:8px;border-radius:50%;vertical-align:middle;background:#8f6cf0}
 .chat[data-invalid=true] .cb-msg::before{background:#d70015}
-.chat[data-message=true] .ticks{visibility:hidden}
+.chat[data-message=true] .cb-try{visibility:hidden}
+/* "Try one": the pills under the box on heymoon.ai; a tap writes the text into the box */
+.cb-try{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px 0 14px}
+.cb-try p{margin:0;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgb(18 21 27/.6)}
+html[lang=ar] .cb-try p{letter-spacing:0}
+.cb-try ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px;margin:0;padding:0;list-style:none}
+.cb-try button{height:36px;padding:0 14px;border:0;border-radius:99px;background:rgb(255 255 255/.7);box-shadow:0 0 0 1px rgb(18 21 27/.1);color:rgb(18 21 27/.8);font:500 13px/19.5px var(--font);cursor:pointer;transition:background-color .15s,color .15s}
+html[lang=ar] .cb-try button{font-family:var(--font-ar)}
+.cb-try button:hover{background:#fff;color:#12151b}
+.compact .cb-try{align-items:flex-start}
+.compact .cb-try ul{justify-content:flex-start}
+.closing .cb-try p{color:rgb(255 255 255/.7)}
+.closing .cb-try button{background:rgb(255 255 255/.1);box-shadow:0 0 0 1px rgb(255 255 255/.18);color:rgb(255 255 255/.9)}
+.closing .cb-try button:hover{background:rgb(255 255 255/.18);color:#fff}
 .compact .cb-msg{text-align:start}
 /* the preview's sample reply */
 .cb-sample{margin-top:24px;padding:18px 20px 20px;border-radius:20px;background:rgb(255 255 255/.8);box-shadow:0 0 0 1px rgb(18 21 27/.08);color:#12151b;text-align:start;font-size:15px;line-height:1.45}
@@ -127,12 +140,9 @@ html[lang=ar] .cb-hint [data-hint]{unicode-bidi:plaintext}
 .cb-sample .cb-r{width:fit-content;max-width:90%;margin-top:10px;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#fff;box-shadow:0 0 0 1px rgb(18 21 27/.08)}
 html[dir=rtl] .cb-q{border-radius:16px 16px 16px 4px}html[dir=rtl] .cb-r{border-radius:16px 16px 4px 16px}
 .cb-sample .cb-note{margin-top:14px;font-size:12px;color:rgb(18 21 27/.6)}
-.ticks{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;color:var(--muted)}
-.ticks li::before{content:"✓";color:var(--violet);margin-inline-end:6px}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
 .fine a{color:inherit}
 .chat.compact{margin:0;text-align:start;max-width:none}
-.chat.compact .ticks{justify-content:flex-start}
 
 /* logos */
 .logos{padding-block:8px 46px;text-align:center}
@@ -450,7 +460,7 @@ html[dir=rtl] .btn.go:hover svg,html[dir=rtl] .btn.go:focus-visible svg{transfor
 .closing>.moon{--m:520px;--mo:.55;--dot:#9b84ff;top:-160px;inset-inline-start:-120px}
 .closing h2{color:#fff}
 .closing p{color:#c9c4e4}
-.closing .ticks,.closing .fine{color:#b3add3}
+.closing .fine{color:#b3add3}
 .closing .cb{box-shadow:0 0 0 1px rgb(255 255 255/.7),0 24px 64px -24px rgb(0 0 0/.8)}
 .closing .cb-hint{color:rgb(18 21 27/.6)}
 .closing .cb-msg{color:rgb(255 255 255/.92)}
@@ -458,7 +468,6 @@ html[dir=rtl] .btn.go:hover svg,html[dir=rtl] .btn.go:focus-visible svg{transfor
 .closing .cb-sample p{color:#12151b}
 .closing .cb-sample .cb-q{color:#fff}
 .closing .cb-sample .cb-note{color:rgb(18 21 27/.6)}
-.closing .ticks li::before{color:#b9a6ff}
 
 /* mid CTA moon */
 .mid{position:relative;overflow:hidden;isolation:isolate}
@@ -614,7 +623,7 @@ html[lang=ar] .bign b{font-family:var(--font-ar);letter-spacing:0}
 .st-step:first-child{border-top:0}
 .story:has(.phone[data-active="0"]) .st-step[data-n="0"],.story:has(.phone[data-active="1"]) .st-step[data-n="1"],.story:has(.phone[data-active="2"]) .st-step[data-n="2"],.story:has(.phone[data-active="3"]) .st-step[data-n="3"]{opacity:1}
 .st-step h3{font-size:clamp(1.4rem,2.6vw,2.1rem);margin:10px 0 8px}
-.st-step p{color:var(--muted);font-size:1.06rem;max-width:460px}
+.st-step>p{color:var(--muted);font-size:1.06rem;max-width:460px}
 .st-step .num{font-size:15px}
 .mini{display:none}
 @media (max-width:980px){
@@ -824,6 +833,109 @@ html[lang=ar] .logo img{height:30px}
 .sstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;max-width:460px}
 .spot .ctag{text-align:start;display:block}
 .cstats{column-gap:32px}
+
+/* ===================== design polish, 27 Dec 2026: look only, no copy or structure ===================== */
+/* text sections: the heading spans 20 rows, and each empty row used to add its gap below the text */
+@media (min-width:981px){
+  .prose{row-gap:0;grid-template-rows:repeat(19,auto) 1fr}
+  .prose>p{margin:0 0 1.1em;padding-top:0}
+  .prose>.sechead+p{margin-top:8px}
+  .prose>:last-child{margin-bottom:0}
+}
+.subi{align-items:baseline}
+/* one right edge: cards line up with the page grid */
+.fitbox,.calc,.defn,.faq,.blocked{max-width:none}
+.qa p{max-width:760px}
+.cout{align-content:stretch}
+.defn{border-inline-start:1px solid var(--line)}
+/* full-width bands meet cleanly */
+.ladderwrap{margin-block:0}
+.band.white+.ladderwrap,.band.white+.band.white{border-top:0}
+.band.paper+.panel{border-radius:0;border-top:0}
+.phero:has(+.band),.phero:has(+.ladderwrap){padding-bottom:52px}
+main>.wrap>.byline{margin-top:28px}
+.more-row.wrap:last-child{padding-bottom:64px}
+/* line breaks */
+.phero h1,.chero h1,.spot h2,.ccard h3,.sechead.center .sub,.mid p{text-wrap:balance}
+a[href^="tel"]{white-space:nowrap}
+.split h2{margin:0}.split .lead{padding-bottom:.3em}
+@media (max-width:980px){.split{gap:14px}}
+/* ticks: the second line starts under the first, not under the tick */
+.checks li,.cmp .us{text-indent:-24px}
+.checks li::before,.cmp .us::before{display:inline-block;width:24px;margin:0;text-indent:0}
+.checks li{padding-inline-start:40px}
+.inc .checks li,.pm-inc .checks li{padding-inline-start:24px}
+.pm-inc .checks{gap:2px}.pm-inc .checks li{border:0;background:none;padding-block:5px}
+.pm-ex li b{white-space:nowrap;flex:none}.pm-ex li>:first-child{min-width:0}
+/* comparison: the HeyMoon column runs to the table edge, and its title lines up with its text */
+.cmpband .cmp .us{margin-inline-end:-24px;padding-inline:42px 24px}
+.cmpband .cmp-head span:last-child{padding-inline-start:20px}
+@media (max-width:640px){.cmpband .cmp .us{margin:10px -18px -16px;padding:14px 18px 14px 18px;padding-inline-start:40px}}
+/* logos: one row, or an even two, never one left over */
+.logos ul{max-width:700px;margin-inline:auto}
+@media (min-width:1160px){.logos ul{max-width:none;gap:18px 28px;flex-wrap:nowrap}}
+.plogo .lg{opacity:1}.plogo img{height:34px}
+/* price ladder: the bar follows the card corners */
+.tierc .meter{margin:auto 22px 22px;border-radius:99px;overflow:hidden}
+.tierc .meter i{border-radius:99px}
+.tierc .tc-in{padding-bottom:16px}
+.tmoon{background:var(--violet);mask:radial-gradient(circle 18px at 64% 38%,transparent 97%,#000);-webkit-mask:radial-gradient(circle 18px at 64% 38%,transparent 97%,#000);border-radius:50%}
+/* figures: number first, label under it, everywhere */
+.stats>div,.pstats div{flex-direction:column;justify-content:flex-start}
+.cstats div{justify-content:flex-end}
+html[dir=rtl] dd[dir=auto],html[dir=rtl] .num,html[dir=rtl] .wanum,html[dir=rtl] .pchart b,html[dir=rtl] .lc-get i{text-align:right}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats>div{padding:16px}.stats dd{font-size:1.5rem}}
+/* the moon stays in the corner, clear of the words */
+.bign .moon{--m:460px;bottom:-250px;inset-inline-end:-240px}
+.chero>.moon{--m:400px;top:-200px;inset-inline-start:-200px}
+.mid::after{content:none}
+@media (max-width:980px){.bign .moon{display:none}}
+@media (max-width:760px){.closing>.moon{--m:240px;--mo:.4;top:-120px;inset-inline-start:-120px}.chero>.moon{--m:260px;top:-130px;inset-inline-start:-130px}}
+/* mid-page call to action: on the grid, text left, buttons right */
+.mid.wrap{width:calc(100% - 48px);max-width:1112px;padding-inline:26px;margin-block:36px}
+@media (max-width:640px){.mid.wrap{width:calc(100% - 36px);padding-inline:20px}}
+@media (min-width:981px){.mid{flex-wrap:nowrap}.mid p{flex:1}.mid div{flex:none}}
+/* clips */
+.vcard.hero video{aspect-ratio:9/16;object-fit:cover}
+.vwall.n1{grid-template-columns:minmax(0,330px)}
+.vwall figcaption,.spot figcaption,.vcard.hero figcaption{text-align:center}
+.pcard .vframe,.vwall .vframe{box-shadow:0 18px 34px -22px rgba(31,18,90,.45),inset 0 0 0 1.5px #2a2350}
+.cthumb img[src*=maison]{object-position:50% 57%}
+.cthumb img[src*=rightbite]{object-position:50% 14%}
+@media (min-width:981px){.vcard.hero{margin-inline:auto 0}}
+/* code trail and phase chart */
+.trail li:not(:last-child)::after{z-index:1;width:22px;padding:0;text-align:center;inset-inline-end:-11px}
+.pchart .pst{min-height:2.8em}
+@media (max-width:640px){.pchart b{font-size:.72rem;letter-spacing:-.02em}}
+/* ladder calculator arrow */
+.lc-out .lc-arrow{font-size:26px;line-height:1;color:var(--violet)}
+@media (max-width:640px){html[dir=rtl] .lc-arrow{transform:rotate(-90deg)}}
+/* story phone */
+.ex{font-size:12px;color:var(--muted)}.s2 li .agent{font-size:11.5px}
+.phone.sm{max-width:none}
+/* questions: a drawn plus, centred on the line */
+.qa summary::after,.qa[open] summary::after{content:"";width:14px;height:14px;background:linear-gradient(currentColor 0 0) center/14px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 14px no-repeat}
+.qa[open] summary::after{background-size:14px 2px,0 0}
+/* buttons in cards */
+.card h2{font-size:1.5rem}
+.card>.btn,.card .btn.wa{margin-top:16px}
+.card .btn.wa,.card .btn.wa:hover{border-color:#1a7f43}.card .btn.wa:hover{background:#166b38}
+.spot .btn{border-color:#fff}.spot .btn:hover{background:#ece9ff}
+/* legal pages: rules stop at the text */
+.legal main .sec.prose{position:relative;border-top:0}
+.legal main .sec.prose::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;background:var(--line)}
+@media (max-width:640px){.legal main .sec.prose::before{inset-inline:18px}}
+/* footer links: easier to tap */
+.fcols ul{gap:0}.fcols a{display:inline-block;padding-block:5px;line-height:1.4}
+/* 404: centred */
+main>.phero:only-child{min-height:100vh;min-height:100svh;display:grid;align-content:center}
+main>.phero:only-child .lead [lang=en]{display:block}
+.wanum{margin-top:14px;padding:0!important}
+@media (min-width:981px){.checks:not(.two):has(>li:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.band.white .sells .num{font-size:2.5rem;min-width:62px}.chero>.moon{--m:190px;top:-100px;inset-inline-start:-100px}}
+.prog .pm{background:var(--violet);border-radius:50%;-webkit-mask:radial-gradient(circle 11px at 64% 38%,transparent 96%,#000);mask:radial-gradient(circle 11px at 64% 38%,transparent 96%,#000)}
+@media (max-width:640px){.sky .moon{--m:220px;top:-20px;inset-inline-end:-130px}}
+@media (min-width:981px){.st-step{opacity:.45}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://heymoon.ai/"}, {"@type": "ListItem", "position": 2, "name": "من نحن", "item": "https://heymoon.ai/ar/about"}]}]}</script>
 </head>
@@ -841,7 +953,7 @@ html[lang=ar] .logo img{height:30px}
 <label class="sr" for="store-9">رابط متجرك، اسم حسابك، أو ما تحتاجه</label>
 <textarea id="store-9" name="store" rows="2" placeholder=" " dir="rtl" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="store-9-msg"></textarea><p class="cb-hint" aria-hidden="true"><span data-hint>yourstore.com</span><span class="cb-caret"></span></p>
 <button class="cb-send" type="submit" aria-label="ابدأ" disabled><svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg></button></div>
-<div class="cb-under"><p class="cb-msg" id="store-9-msg" role="alert"></p><ul class="ticks"><li>مبيعات مضمونة، أو الفرق يرجع لك كاش</li><li>بلا نماذج ولا بريف تكتبه</li><li>ربط مباشر مع سلة وزد</li></ul></div>
+<div class="cb-under"><p class="cb-msg" id="store-9-msg" role="alert"></p><div class="cb-try"><p>جرّب مثالًا</p><ul><li><button type="button">أحتاج صنّاع محتوى لمتجري</button></li><li><button type="button">أنا صانعة محتوى وأبغى أنضم</button></li><li><button type="button">كيف يعمل؟</button></li><li><button type="button">كم التكلفة؟</button></li></ul></div></div>
 <p class="fine">بالمتابعة، فإنك توافق على <a href="terms.html">الشروط والأحكام</a>.</p><template><div class="cb-sample" role="status"><p class="cb-who"><b dir="ltr"><i></i><span data-a></span></b><span class="cb-tag" data-w></span></p><p class="cb-q" dir="auto" data-q></p><p class="cb-r" data-r></p><p class="cb-note">ردود للتوضيح فقط، لتبيّن أين يذهب كل إدخال. الوكلاء الحقيقيون يردّون داخل المحادثة.</p></div></template></form></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="fbrand"><a class="logo" href="../index.html"><img src="../assets/brand/heymoon-arabic-white.svg" width="121" height="30" alt="هاي مون"></a><p>خل مبيعاتك توصل القمر</p><p class="fphone"><a class="wa" href="https://wa.me/966531237257?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D8%A7%D9%8A%20%D9%85%D9%88%D9%86%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D8%A3%D9%88%D9%84%20%D8%AD%D9%85%D9%84%D8%A9%20%D9%85%D8%B6%D9%85%D9%88%D9%86%D8%A9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A." target="_blank" rel="noopener" data-wa data-msg="مرحبا هاي مون، أبغى أبدأ أول حملة مضمونة لمتجري." data-label="الكود"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span dir="ltr">+966 53 123 7257</span></a></p></div><div class="fcols"><div><h2>المنتج</h2><ul><li><a href="how-it-works.html">كيف يعمل</a></li><li><a href="pricing.html">الأسعار والضمان</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li></ul></div><div><h2>قصص النجاح</h2><ul><li><a href="case-studies.html">قصص النجاح</a></li><li><a href="case-studies/dkny.html">DKNY</a></li><li><a href="case-studies/maison-safqa.html">Maison Safqa</a></li><li><a href="case-studies/rightbite.html">Rightbite</a></li></ul></div><div><h2>الحلول</h2><ul><li><a href="industries.html">القطاعات</a></li><li><a href="industries/fashion.html">الأزياء والعبايات</a></li><li><a href="industries/perfumes.html">العطور والعود</a></li><li><a href="industries/beauty.html">التجميل والعناية</a></li><li><a href="industries/healthy-food.html">الأكل الصحي وتوصيل الوجبات</a></li><li><a href="countries.html">الدول</a></li><li><a href="countries/saudi-arabia.html">السعودية</a></li><li><a href="countries/uae.html">الإمارات</a></li><li><a href="countries/kuwait.html">الكويت</a></li></ul></div><div><h2>التكاملات</h2><ul><li><a href="integrations.html">التكاملات</a></li><li><a href="integrations/salla.html">سلة</a></li><li><a href="integrations/zid.html">زد</a></li><li><a href="integrations/shopify.html">شوبيفاي</a></li><li><a href="integrations/magento.html">ماجنتو</a></li></ul></div><div><h2>المصادر</h2><ul><li><a href="guides.html">الأدلة</a></li><li><a href="compare.html">المقارنات</a></li><li><a href="glossary.html">المصطلحات</a></li></ul></div><div><h2>الشركة</h2><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">الشروط والأحكام</a></li></ul></div></div>
@@ -923,6 +1035,7 @@ F.forEach(function(f){
   var ev=new CustomEvent("hm:chat-start",{bubbles:true,cancelable:true,detail:{kind:r.kind,value:r.value,raw:ta.value,position:f.dataset.position,page_path:location.pathname}});
   if(!f.dispatchEvent(ev)){e.preventDefault();return}
   if(r.kind==="handle"||r.kind==="creator"){e.preventDefault();say(c.soon)}});
+ f.querySelectorAll(".cb-try button").forEach(function(b){b.addEventListener("click",function(){ta.value=b.textContent;say("");sync();ta.focus()})});
  sync();
 });
 })();
