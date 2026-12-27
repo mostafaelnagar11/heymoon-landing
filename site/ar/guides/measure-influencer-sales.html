@@ -994,6 +994,14 @@ html[lang=en] .sky .moon{inset-inline-end:-20%;top:-30%}
   .phone.sm::after{inset:0 calc(var(--pw)*-.007) auto;height:calc(var(--pw)*2.086)}
   .phone.sm .scr{background:radial-gradient(circle calc(var(--pw)*.045) at calc(50% - var(--pw)*.0675) calc(var(--pw)*.074),#000 97%,transparent),radial-gradient(circle calc(var(--pw)*.045) at calc(50% + var(--pw)*.0675) calc(var(--pw)*.074),#000 97%,transparent),linear-gradient(#000,#000) 50% calc(var(--pw)*.029)/calc(var(--pw)*.135) calc(var(--pw)*.09) no-repeat,#fbfaff}
 }
+/* step change without a flash: the screen itself stays lit, only the content on it changes; the old step leaves before the new one arrives */
+.phone:not(.sm){background:linear-gradient(#fbfaff,#fbfaff) content-box,#000}
+.phone .pscr{background:none;transform:translateY(8px);transition:opacity .16s linear,transform 0s linear .16s}
+.phone[data-active="0"] .pscr[data-n="0"],.phone[data-active="1"] .pscr[data-n="1"],.phone[data-active="2"] .pscr[data-n="2"],.phone[data-active="3"] .pscr[data-n="3"]{transform:none;transition:opacity .32s ease-out .14s,transform .45s var(--ease) .14s}
+.phone[data-active="1"] .s2 li,.phone[data-active="3"] .ol li{animation-duration:.4s;animation-delay:calc(140ms + var(--j)*70ms)}
+@media (prefers-reduced-motion:reduce){.phone .pscr,.phone[data-active] .pscr[data-n]{transition:none}.phone[data-active] .scr li{animation:none}}
+/* agent names start on the same side as the text under them */
+.s2 li .agent{justify-self:start}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://heymoon.ai/"}, {"@type": "ListItem", "position": 2, "name": "الأدلة", "item": "https://heymoon.ai/ar/guides"}, {"@type": "ListItem", "position": 3, "name": "كيف تقيس مبيعات إعلانات المشاهير", "item": "https://heymoon.ai/ar/guides/measure-influencer-sales"}]}, {"@type": "Article", "headline": "كيف تقيس مبيعات إعلانات المشاهير؟", "description": "المشاهدات ما تدفع الفواتير. أربع طرق تخليك تعرف بالضبط كم طلب جا من كل مشهور، ووش تحسب بعدها عشان تقرر تكمّل ولا توقف.", "inLanguage": "ar", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "HeyMoon", "url": "https://heymoon.ai/"}, "mainEntityOfPage": "https://heymoon.ai/ar/guides/measure-influencer-sales", "publisher": {"@type": "Organization", "name": "HeyMoon", "url": "https://heymoon.ai/"}}]}</script>
 </head>
