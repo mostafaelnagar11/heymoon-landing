@@ -1002,6 +1002,31 @@ html[lang=en] .sky .moon{inset-inline-end:-20%;top:-30%}
 @media (prefers-reduced-motion:reduce){.phone .pscr,.phone[data-active] .pscr[data-n]{transition:none}.phone[data-active] .scr li{animation:none}}
 /* agent names start on the same side as the text under them */
 .s2 li .agent{justify-self:start}
+/* price ladder, four steps: the last card is the night sky (Mostafa, 28 Dec) */
+.ladder{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tierc{border-radius:22px}
+.tierc .tc-in{padding:calc(26px + var(--k,0)*28px) 24px 18px}
+.tierc .meter{margin:auto 24px 26px;height:9px}
+.tc-h{align-items:baseline;margin-bottom:18px}.tc-h span{line-height:1.35;text-wrap:balance}.tc-h b{font-size:2.4rem;letter-spacing:-.02em;flex:none}
+.tc-l{font-size:14px}.tc-v{margin:2px 0 14px}.tc-g{margin-top:2px;white-space:nowrap}
+.tsky{background:radial-gradient(120% 90% at 80% 0%,#2b1f5c 0%,#12151b 62%);border-color:#12151b;color:#fff;overflow:hidden}
+html[dir=rtl] .tsky{background:radial-gradient(120% 90% at 20% 0%,#2b1f5c 0%,#12151b 62%)}
+.tsky .tc-h,.tsky .tc-h b,.tsky .tc-v{color:#fff}.tsky .tc-in{position:relative}
+.tsky .tc-l,.tsky .tc-n{color:#a9a3c8}
+.tsky .tc-g{width:fit-content;background:linear-gradient(90deg,#fff,#d8ccff 60%,#f0b9dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tsky .meter{background:#2a2c44;margin-bottom:0}.tsky .meter i{background:linear-gradient(90deg,#8b6cf0,#f0b9dd)}
+.tc-n{text-wrap:balance;font-size:13.5px;line-height:1.5;margin:12px 24px 22px}
+.tcres{position:absolute;width:92px;height:92px;top:12px;inset-inline-end:16px;filter:drop-shadow(0 0 18px rgba(201,189,247,.7))}
+/* stars stay in the sky above the title, so none sits on Arabic text like a letter dot */
+.tstars{position:absolute;inset:0 0 auto;height:100px}
+.tstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+.ladderwrap .total{font-size:1.3rem;margin-top:36px}
+@supports (animation-timeline:view()){.ladder>li:nth-child(4){animation-range:entry 24% entry 79%}}
+@media (max-width:980px){
+  .ladder{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .tierc .tc-in{padding-top:24px}.tsky .tc-in{padding-top:108px}
+}
+@media (max-width:640px){.ladder{grid-template-columns:minmax(0,1fr);gap:14px}.ladderwrap .total{font-size:1.15rem}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://heymoon.ai/"}, {"@type": "ListItem", "position": 2, "name": "الأسئلة الشائعة", "item": "https://heymoon.ai/ar/faq"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تكلّف أول حملة؟", "acceptedAnswer": {"@type": "Answer", "text": "أول حملة بـ 3,750 ريال، وتشمل كل شي: أجور المشاهير، ميزانية الإعلانات، وإدارة الحملة من هاي مون."}}, {"@type": "Question", "name": "وش يصير إذا الحملة ما حققت الضمان؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا ما جابت أول حملة مبيعات بقيمة 3,750 ريال على الأقل، نرجّع لك الفرق كاش. بدون شروط عليك."}}, {"@type": "Question", "name": "هل المبيعات المحسوبة قبل المرتجعات ولا بعدها؟", "acceptedAnswer": {"@type": "Answer", "text": "نحسب إجمالي المبيعات اللي جات من الحملة، وما نخصم منها الإلغاءات أو المرتجعات."}}, {"@type": "Question", "name": "وش يصير بعد أول حملة؟", "acceptedAnswer": {"@type": "Answer", "text": "تكمّل للحملة الثانية بـ 7,500 ريال ومبيعات مضمونة 15,000 ريال (2X)، ثم الثالثة بـ 11,250 ريال ومبيعات مضمونة 33,750 ريال (3X). ولما توصل الحملة الحالية 80% من هدفها، نجهّز اللي بعدها عشان ما يوقف الزخم."}}, {"@type": "Question", "name": "عندي ميزانية أكبر، كيف نشتغل؟", "acceptedAnswer": {"@type": "Answer", "text": "الميزانيات الأكبر تمر بمسار العلامات الكبيرة: تحليل أعمق لمتجرك عشان نوصل لأفضل عائد متوقع."}}, {"@type": "Question", "name": "هل أقدر أختار المشاهير بنفسي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، وهنا دور الذكاء الاصطناعي حقنا: يختار المشاهير اللي يجيبون لك مبيعات فعلية، وأنت ما تتعب في البحث والاختيار. وعشان كذا نضمن لك المبيعات."}}, {"@type": "Question", "name": "مين المشاهير اللي بيروجون لي؟", "acceptedAnswer": {"@type": "Answer", "text": "نختار مشاهير يناسبون فئة منتجك وجمهورك، والاختيار مبني على الأداء، مو على عدد المتابعين."}}, {"@type": "Question", "name": "أقدر أشوف الخطة قبل ما أدفع؟", "acceptedAnswer": {"@type": "Answer", "text": "إيه. الخطة توصلك كاملة ومسعّرة: الأسواق، والمشاهير، والمنتجات، والبريف، ورقم المبيعات المضمون. وتدفع بس لما توافق."}}, {"@type": "Question", "name": "هل فيه التزام أو عقد طويل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تدفع على حملة وحدة في كل مرة، وما ينخصم منك شي ولا ينشر شي إلا لما توافق على الخطة."}}, {"@type": "Question", "name": "كيف أعرف إن المبيعات جات من الحملة؟", "acceptedAnswer": {"@type": "Answer", "text": "كل مشهور له كود خصم خاص فيه، ونربط متجرك مباشرة (سلة، زد، شوبيفاي، ماجنتو، وغيرها) عشان نحسب كل طلب جا من الحملة."}}, {"@type": "Question", "name": "أي منصات متاجر تشتغلون معها؟", "acceptedAnswer": {"@type": "Answer", "text": "سلة، زد، شوبيفاي، ماجنتو، وغيرها. شاركنا رابط متجرك ونقول لك مباشرة."}}, {"@type": "Question", "name": "هل هاي مون يناسب متجري؟", "acceptedAnswer": {"@type": "Answer", "text": "يناسب أي متجر إلكتروني يزوره أكثر من 5,000 زائر في الشهر."}}, {"@type": "Question", "name": "هل عندكم نتائج حقيقية؟", "acceptedAnswer": {"@type": "Answer", "text": "إيه. شوف قصص النجاح: DKNY خلّصت أول ثلاث مراحل في خمس أسابيع، وRightbite كبّرت هدف مرحلتها من 1,000 دولار إلى 60,000 دولار."}}]}]}</script>
 </head>
